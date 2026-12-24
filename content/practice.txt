@@ -1,0 +1,47 @@
+cc-START01|Number Mirror|42|42|Read an integer and print that same integer on one line.
+cc-CHOPRT|Chef and Operators|3\n5 8\n7 7\n9 2|<\n=\n>|Read t pairs of numbers. Print <, = or > on each line to compare the first number with the second.
+cc-FLOW008|Helping Chef|2\n9\n10|What an obedient servant you are!\n-1|For each of t integers print “What an obedient servant you are!” if it is below 10, otherwise print −1. Omit the quotation marks.
+cc-FLOW002|Find Remainder|3\n17 5\n30 6\n3 8|2\n0\n3|Read t pairs of positive integers a and b. Print the remainder after dividing a by b for each pair.
+cc-FLOW001|Add Two Numbers|2\n6 7\n7 9|13\n16|Read t, then t pairs of integers. Print one sum per line.
+cc-INTEST|Enormous Input Test|6 3\n3\n1\n9\n7\n8\n12|3|Read n and k, followed by n positive integers. Count the integers divisible by k.
+cc-FLOW004|First and Last Digit|2\n1234\n8|5\n16|For each of t positive integers, print the sum of the first and last digits. For a single digit, count it twice.
+cc-FLOW006|Sum of Digits|3\n903\n112\n100|12\n4\n1|Read t and then t integers. Print the digit sum of each integer.
+cc-FLOW007|Reverse The Number|2\n305\n2400|503\n42|For each of t positive numbers, reverse the digits and print the resulting integer without leading zeros.
+cc-FCTRL2|Small factorials|3\n1\n5\n10|1\n120\n3628800|Print the exact factorial for each of t integers from 1 to 100. For a first attempt stay below 21, then store the result as individual digits to handle bigger numbers.
+cc-HS08TEST|ATM|30 120.00|89.50|Read the requested withdrawal and current balance. A withdrawal succeeds only for a multiple of 5 with funds covering both the amount and a fee of 0.50. Print the final balance to two decimal places.
+cc-FLOW009|Total Expenses|2\n100 2\n1200 10|200.000000\n10800.000000|For each of t purchases, read quantity and unit price. Apply a 10% discount only when quantity exceeds 1000. Print the total with six decimals.
+cc-FLOW017|Second Largest|2\n4 7 9\n22 5 8|7\n8|For each of t triples of distinct integers, print the middle value in sorted order.
+cc-FLOW013|Valid Triangles|2\n30 60 90\n10 20 35|YES\nNO|For each of t triples, decide whether the three positive angles could belong to a triangle. Print YES or NO.
+cc-FLOW016|GCD and LCM|2\n30 18\n12 35|6 90\n1 420|Read t pairs of positive integers. Print the greatest common divisor and least common multiple of each pair.
+at-abc086_a|Product|3 4|Even|Read two positive integers. Print Even if their product is even, or Odd otherwise.
+at-abc266_b|Modulo Number|-17|998244336|Given a signed integer n, return the unique residue between 0 and 998244352 congruent to n modulo 998244353.
+at-abc275_b|ABC-DEF|3 4 5 1 2 3|54|Given six nonnegative integers A through F, compute (A × B × C − D × E × F) modulo 998244353. Reduce between multiplications to avoid overflow.
+at-abc276_b|Adjacency List|4 3\n1 2\n1 3\n2 4|2 2 3\n2 1 4\n1 1\n1 2|Read n cities and m undirected roads followed by the endpoints of each road. For each city from 1 to n print its degree and then all neighbors in ascending order.
+at-abc186_e|Throne|2\n10 4 3\n8 1 2|2\n-1|For each of t triples n, s, k, start at s on a circular track of n positions. Move forward k positions per turn. Find the fewest turns to reach 0 or print −1 if impossible.
+at-abc156_d|Bouquet|4 1 3|7|There are n distinct flowers. Count nonempty subsets whose size is neither a nor b. Read n, a, b and print the answer modulo 1000000007.
+1742/A|Sum|3\n1 3 2\n5 1 2\n4 4 8|YES\nNO\nYES|For each of t triples, decide whether one of the values equals the sum of the other two. Print YES or NO.
+977/A|Wrong Subtraction|512 4|50|Read n and k. Repeat k times. If the last digit is zero remove it, otherwise subtract one. Print the final integer.
+443/A|Anton and Letters|{a, b, a, c}|3|Read a single line containing letters enclosed in braces and separated by commas and spaces. Count the distinct lowercase letters.
+118/A|String Task|tour|.t.r|Convert the word to lowercase. Remove a, e, i, o, u and y. Prefix each remaining character with a dot.
+1328/A|Divisibility Problem|3\n10 4\n15 5\n3 8|2\n0\n5|For each of t positive pairs a and b, find the fewest times you must add one to a until it is divisible by b.
+1374/A|Required Remainder|2\n7 5 30\n5 0 19|26\n15|Read t triples x, y, n. Find the largest nonnegative k ≤ n such that k % x = y.
+9/A|Die Roll|4 2|1/2|Read two six-sided die rolls. Print the probability that another fair roll is at least as large as both, as a reduced fraction.
+486/A|Calculating Function|5|-3|Evaluate the alternating sum −1 + 2 − 3 + 4 − … through n. Avoid looping through a very large n.
+230/A|Dragons|5 2\n6 1\n4 3|YES|Read initial strength and number of dragons, then each dragon’s strength and bonus. You can fight in any order but must be strictly stronger before each fight. Print YES if all can be defeated, otherwise NO.
+706/B|Interesting drink|4\n3 10 8 6\n3\n5\n8\n12|1\n3\n4|Read n prices, then q budgets. For each budget, count prices less than or equal to it.
+61/A|Ultra-Fast Mathematician|10110\n00111|10001|Read two equal-length binary strings. Print a binary string with a 1 wherever the corresponding input bits differ.
+263/A|Beautiful Matrix|0 0 0 0 0\n0 1 0 0 0\n0 0 0 0 0\n0 0 0 0 0\n0 0 0 0 0|2|Move the only 1 in a 5 × 5 matrix to the center using adjacent row or column swaps. Print the minimum number of swaps.
+339/A|Helpful Maths|3+2+1|1+2+3|Reorder the single-digit terms of the given addition expression in nondecreasing order and print the expression.
+236/A|Boy or Girl|wjmzbmr|CHAT WITH HER!|Count distinct letters of the username. Print CHAT WITH HER! for an even count and IGNORE HIM! otherwise.
+427/A|Police Recruits|5\n-1 2 -1 -1 -1|2|Positive events add officers. A −1 event needs one officer. Count the events that find no officer available.
+279/B|Books|4 5\n3 1 2 1|3|Given n, a time budget, and n reading times, find the longest consecutive block that fits within the budget.
+1654|SOS Bit Problem|3\n1 2 3|1 2 2\n1 2 2\n3 1 3|Read n positive integers. For each x count the elements y whose set bits are a subset of x’s, then a superset, then share at least one bit with x. Include x in the counts.
+power-of-two|Power of Two|16|true|Read one signed integer. Print true if it is a power of 2 with a nonnegative exponent, or false otherwise.
+binary-search|Binary Search|5 9\n1 3 7 9 12|3|Read n and a target followed by n strictly increasing integers. Print the zero-based position of the target or −1 if absent.
+find-first-and-last-position-of-element-in-sorted-array|Find First and Last Position of Element in Sorted Array|5 3\n1 3 3 3 6|1 3|Read n and a target followed by n sorted values. Print the first and last zero-based indices where the target occurs, or −1 −1 when missing.
+peak-index-in-a-mountain-array|Peak Index in a Mountain Array|5\n2 5 9 6 1|2|Read n and n values that strictly rise to a single peak and then strictly fall. Print the peak’s zero-based index in logarithmic time.
+number-of-1-bits|Number of 1 Bits|11|3|Read an unsigned 32-bit integer in decimal. Count the ones in its binary representation.
+coin-change|Coin Change|3 11\n1 2 5|3|Read the number of denominations and the target amount, then the denominations. With unlimited copies, print the fewest coins needed, or −1 if impossible.
+maximum-subarray|Maximum Subarray|5\n-3 5 -1 4 -8|8|Read n followed by n integers. Return the maximum sum of any nonempty contiguous block.
+number-of-islands|Number of Islands|3 4\n1100\n0100\n0011|2|Read the number of rows and columns and binary rows without spaces. Count components of ones using four-directional movement.
+sort-an-array|Sort an Array|5\n4 2 1 7 3|1 2 3 4 7|Read n followed by n integers. Print them in ascending order. Implement your own O(n log n) sort.

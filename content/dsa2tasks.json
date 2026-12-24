@@ -1,0 +1,92 @@
+{
+  "fibonacci-number": {
+    "name": "Fibonacci Number",
+    "input": "8",
+    "output": "21",
+    "prompt": "Read an integer n from 0 to 30. Print the nth Fibonacci number. Start with F(0) = 0 and F(1) = 1, then add the previous two terms for every later term."
+  },
+  "richest-customer-wealth": {
+    "name": "Richest Customer Wealth",
+    "input": "3 2\n4 2\n7 1\n3 3",
+    "output": "8",
+    "prompt": "Read the number of customers r and banks c, then r rows of c positive account balances. A customer owns the sum of the balances in their row. Print the largest row sum."
+  },
+  "generate-parentheses": {
+    "name": "Generate Parentheses",
+    "input": "3",
+    "output": "((()))\n(()())\n(())()\n()(())\n()()()",
+    "prompt": "Read n from 1 to 8. Print all balanced strings of n opening and n closing parentheses, one per line in lexicographic order. An opening parenthesis sorts first. No prefix may have more closing than opening parentheses."
+  },
+  "assign-cookies": {
+    "name": "Assign Cookies",
+    "input": "3 3\n1 2 4\n1 1 3",
+    "output": "2",
+    "prompt": "Read n children and m cookies, followed by n minimum sizes and then m cookie sizes. Each child can receive at most one cookie and a cookie can be used once. Print the maximum number of children who receive a cookie at least as large as their minimum."
+  },
+  "maximum-depth-of-binary-tree": {
+    "name": "Maximum Depth of Binary Tree",
+    "input": "5\n2 3\n0 0\n4 5\n0 0\n0 0",
+    "output": "3",
+    "prompt": "Read n vertices and then n pairs of left and right child IDs for vertices 1 to n. Zero means no child. The root is 1 for a nonempty tree. Print the number of vertices on a longest root-to-leaf path, or 0 if n is zero."
+  },
+  "climbing-stairs": {
+    "name": "Climbing Stairs",
+    "input": "5",
+    "output": "8",
+    "prompt": "Read a positive integer n up to 45. Starting at step 0, move up by 1 or 2 steps at a time. Print the number of distinct move sequences ending exactly at n."
+  },
+  "min-cost-climbing-stairs": {
+    "name": "Min Cost Climbing Stairs",
+    "input": "5\n3 4 2 8 1",
+    "output": "6",
+    "prompt": "Read n ≥ 2 and the n nonnegative costs for steps 0 through n − 1. Start on step 0 or 1. Pay the current step’s cost to climb one or two steps. Print the minimum cost to reach the free top at position n."
+  },
+  "house-robber": {
+    "name": "House Robber",
+    "input": "6\n2 6 3 8 4 1",
+    "output": "15",
+    "prompt": "Read n followed by n nonnegative amounts in a row of houses. Choose any houses with no adjacent pair. Print the largest sum you can collect."
+  },
+  "daily-temperatures": {
+    "name": "Daily Temperatures",
+    "input": "6\n70 70 72 68 73 67",
+    "output": "2 1 2 1 0 0",
+    "prompt": "Read n and then n daily temperatures. For each day print how many days pass before a strictly warmer temperature first occurs. Use 0 if no such day exists. Separate answers with spaces."
+  },
+  "sliding-window-maximum": {
+    "name": "Sliding Window Maximum",
+    "input": "6 3\n4 2 1 3 5 5",
+    "output": "4 3 5 5",
+    "prompt": "Read n and k with 1 ≤ k ≤ n, followed by n integers. Move a length-k window from left to right by one index at a time. Print the maximum of each full window in order, separated by spaces."
+  },
+  "find-center-of-star-graph": {
+    "name": "Find Center of Star Graph",
+    "input": "5\n1 3\n2 3\n3 4\n5 3",
+    "output": "3",
+    "prompt": "Read n ≥ 3 and then n − 1 undirected edges, each given as two vertex IDs from 1 through n. The graph is a star. Print the unique vertex connected directly to all others."
+  },
+  "redundant-connection": {
+    "name": "Redundant Connection",
+    "input": "5\n1 2\n2 3\n3 4\n1 4\n1 5",
+    "output": "1 4",
+    "prompt": "Read n then n undirected edges on vertices 1 to n. The graph was a tree before one extra edge was added. Print the two endpoints, in input order, of the last listed edge whose removal restores a tree."
+  },
+  "rotting-oranges": {
+    "name": "Rotting Oranges",
+    "input": "3 3\n2 1 1\n1 1 0\n0 1 1",
+    "output": "4",
+    "prompt": "Read rows and columns, then the integer grid. A cell is empty (0), fresh (1) or rotten (2). Each minute every rotten orange spreads rot to fresh horizontal and vertical neighbors at the same time. Print the minutes until no fresh fruit remains, or −1 if unreachable."
+  },
+  "network-delay-time": {
+    "name": "Network Delay Time",
+    "input": "4 4 2\n2 1 1\n2 3 2\n3 4 3\n2 4 8",
+    "output": "5",
+    "prompt": "Read n vertices, m directed edges and start k. Each of the next m lines contains u, v and a nonnegative travel time w for u to v. A signal starts at k and spreads along all edges in parallel. Print when the last vertex first receives it, or −1 if any vertex is unreachable. Labels are 1 through n."
+  },
+  "number-of-provinces": {
+    "name": "Number of Provinces",
+    "input": "4\n1 1 0 0\n1 1 0 0\n0 0 1 0\n0 0 0 1",
+    "output": "3",
+    "prompt": "Read n followed by an n by n symmetric matrix of space-separated bits. A 1 at row i and column j means those cities have a direct connection. Cities reachable from one another form one province. Print the number of provinces."
+  }
+}

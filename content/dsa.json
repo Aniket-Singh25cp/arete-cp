@@ -1,0 +1,730 @@
+[
+  {
+    "key": "indexing",
+    "before": "1-5",
+    "sec": null,
+    "title": "Array indices and updates",
+    "page": null,
+    "why": "An array keeps several scores under one name. A number called an index selects which score to read or change.",
+    "steps": [
+      "The declaration `int score[4]` reserves four neighboring integer slots. The values in braces fill those slots from left to right.",
+      "C++ counts offsets from the beginning. The first item is `score[0]` and the fourth is `score[3]`. If a question numbers players from 1, subtract one before indexing.",
+      "An assignment such as `score[i] = 90` replaces one entry. Reading that index later gives the new value. All other positions are unchanged."
+    ],
+    "trace": "Player 3 has index 2. The scores start as [70, 92, 81, 65]. Replacing index 2 with 90 changes them to [70, 92, 90, 65]. The program prints the old and new scores.",
+    "pitfall": "An array of length four has no element at index 4. Reading outside the array can produce a meaningless answer or crash. Check the range first.",
+    "question": "Which expression reads the final entry in an array of length 8?",
+    "answers": [
+      "a[7]",
+      "a[8]",
+      "a[1]"
+    ],
+    "reason": "The eight offsets start at 0 and end at 7. In general the last index is length minus one.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int score[4] = {70, 92, 81, 65};\n    int player, replacement;\n    cin >> player >> replacement;\n    if (player < 1 || player > 4) {\n        cout << \"Invalid player\\n\";\n        return 0;\n    }\n    int i = player - 1;\n    cout << score[i] << ' ';\n    score[i] = replacement;\n    cout << score[i] << '\\n';\n}\n",
+    "input": "3 90",
+    "output": "81 90",
+    "challenge": "Read two player numbers between 1 and 4. Exchange their scores using a temporary variable and print both new scores.",
+    "tasks": [
+      "build-array-from-permutation"
+    ],
+    "url": "https://www.programiz.com/cpp-programming/arrays",
+    "resource": "C++ arrays · Programiz",
+    "video": "QFrJQq6Iox8",
+    "videoTitle": "Arrays in C++"
+  },
+  {
+    "key": "traversal",
+    "before": "1-5",
+    "sec": null,
+    "title": "Traversing an array",
+    "page": null,
+    "why": "Traversal means visiting each entry in turn. Use one loop to fill an array, then another to find the greatest value.",
+    "steps": [
+      "Read exactly five numbers. Start `i` at 0, continue while `i < 5` and advance by one. Each read writes into a different element.",
+      "Initialize `best` with the first entry. This gives a real candidate even if every number is negative. You have already considered index 0, so begin comparing at index 1.",
+      "After each comparison, `best` should equal the maximum among all entries visited so far. Check this rule by hand after each pass."
+    ],
+    "trace": "For [−7, −2, −8, −1, −5], start at −7. Replace it with −2. Keep −2 when reading −8. Replace it with −1 and keep that through the final comparison.",
+    "pitfall": "A maximum initialized to zero would print zero for these negative values. A nonempty array always provides a safe starting candidate.",
+    "question": "After visiting only the first three entries of [4, 1, 9, 6, 12], what is best?",
+    "answers": [
+      "9",
+      "12",
+      "4"
+    ],
+    "reason": "Only 4, 1 and 9 have been checked. The value 12 cannot influence the answer yet.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int a[5];\n    for (int i = 0; i < 5; i++) cin >> a[i];\n    int best = a[0];\n    for (int i = 1; i < 5; i++) {\n        if (a[i] > best) best = a[i];\n    }\n    cout << best << '\\n';\n}\n",
+    "input": "-7 -2 -8 -1 -5",
+    "output": "-1",
+    "challenge": "Track the smallest value at the same time. Print the minimum followed by the maximum. Expect −8 and −1.",
+    "tasks": [
+      "running-sum-of-1d-array"
+    ],
+    "url": "https://www.programiz.com/cpp-programming/arrays",
+    "resource": "C++ arrays and loops · Programiz",
+    "video": "a4P4ial8OgQ",
+    "videoTitle": "Iterating over an array"
+  },
+  {
+    "key": "characters",
+    "before": "1-5",
+    "sec": "1.2",
+    "title": "Characters and strings",
+    "page": 5,
+    "why": "Text questions often ask you to inspect one character at a time. Reuse the array loop, using the length of a word as the stopping point.",
+    "steps": [
+      "A `char` holds one ordinary English character, written with single quotes like `'A'`. A `string` stores a sequence written with double quotes, like `\"TEAM\"`. Read a word using `cin >> word`.",
+      "The expression `word.size()` gives its length. At index i, `word[i]` is one character. Comparing it against `'0'` and `'9'` tells you if it is a digit.",
+      "Digit characters have consecutive codes. Subtracting `'0'` from `'7'` gives the integer 7. Add each converted digit to a running total, skipping other characters."
+    ],
+    "trace": "In cp4A12, ignore c, p and A. Reading 4 raises the total to 4, reading 1 raises it to 5 and reading 2 raises it to 7.",
+    "pitfall": "Adding a digit character directly adds its character code. Convert first. This example assumes one byte per character.",
+    "question": "What value does the expression '6' − '0' produce?",
+    "answers": [
+      "6",
+      "60",
+      "The character '6'"
+    ],
+    "reason": "The two character codes are six positions apart, so their difference is the integer 6.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    string word;\n    cin >> word;\n    int total = 0;\n    for (int i = 0; i < (int)word.size(); i++) {\n        char c = word[i];\n        if (c >= '0' && c <= '9') total += c - '0';\n    }\n    cout << total << '\\n';\n}\n",
+    "input": "cp4A12",
+    "output": "7",
+    "challenge": "Count lowercase English letters instead. For cp4A12, print 2. Test an all-digit word as well.",
+    "tasks": [
+      "to-lower-case"
+    ],
+    "url": "https://www.programiz.com/cpp-programming/strings",
+    "resource": "C++ strings · Programiz",
+    "video": "KTr0SZTW9nI",
+    "videoTitle": "Useful string methods in C++"
+  },
+  {
+    "key": "vectors",
+    "before": "2-1",
+    "sec": "4.1",
+    "title": "Vectors and input-sized arrays",
+    "page": 35,
+    "why": "In a contest you often learn the number of elements only when the program runs. A vector lets you choose its length after reading that number.",
+    "steps": [
+      "Read a nonnegative length n. The declaration `vector<int> a(n)` creates n integer entries, all initially zero. With `vector<int> a;` you would start with no entries.",
+      "Use `a[i]` to fill each position as for an array. Valid indices run from 0 through n − 1. The current length is `a.size()`.",
+      "Print backward using a signed index starting at `n - 1`. After index zero the counter becomes −1 and the loop stops. The vector itself remains in its original order."
+    ],
+    "trace": "For n = 3 the vector starts as [0, 0, 0]. Reading numbers makes it [9, 4, 7]. Visiting positions 2, 1 and 0 prints 7, 4 and 9.",
+    "pitfall": "An empty vector has no position zero. Create the required length before writing by index, or append each new value with `push_back`.",
+    "question": "What does vector<int> a(3) contain before reading any input?",
+    "answers": [
+      "Three zeros",
+      "One entry equal to 3",
+      "No entries"
+    ],
+    "reason": "The number in parentheses specifies how many integer entries to create, and each starts at zero.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> a(n);\n    for (int i = 0; i < n; i++) cin >> a[i];\n    for (int i = n - 1; i >= 0; i--) {\n        cout << a[i] << ' ';\n    }\n    cout << '\\n';\n}\n",
+    "input": "3\n9 4 7",
+    "output": "7 4 9",
+    "challenge": "Print entries at even zero-based indices in forward order. For [9, 4, 7] print 9 and 7. Test n = 0 too.",
+    "tasks": [
+      "concatenation-of-array"
+    ],
+    "url": "https://www.programiz.com/cpp-programming/vectors",
+    "resource": "C++ vectors · Programiz",
+    "video": "oBauxadupFM",
+    "videoTitle": "C++ vectors for beginners"
+  },
+  {
+    "key": "linear-search",
+    "before": "2-1",
+    "sec": null,
+    "title": "Linear search",
+    "page": null,
+    "why": "Find the first position where a target appears. Linear search works even for unsorted entries and repeated targets.",
+    "steps": [
+      "Initialize the answer to −1. Every valid index is nonnegative, so this special value means no match has been found.",
+      "Scan from left to right and compare each entry with the target. When the two are equal, save the current index. Every earlier position has already failed the comparison.",
+      "Use `break` to exit the loop immediately. A first-position hit costs one comparison. A missing target forces a check of every entry."
+    ],
+    "trace": "Looking for 8 in [5, 1, 8, 3, 8], the first two comparisons fail. Index 2 succeeds. The loop exits before reaching the other 8 at index 4.",
+    "pitfall": "Index zero is a valid answer. Checking `if (answer)` would treat index zero as false and −1 as true. Check `answer != -1` explicitly.",
+    "question": "What if you remove break but keep assigning answer?",
+    "answers": [
+      "The last matching index remains",
+      "The first matching index remains",
+      "The answer is always −1"
+    ],
+    "reason": "Each later match overwrites the previous index, leaving the final one.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n, target;\n    cin >> n >> target;\n    vector<int> a(n);\n    for (int i = 0; i < n; i++) cin >> a[i];\n    int answer = -1;\n    for (int i = 0; i < n; i++) {\n        if (a[i] == target) {\n            answer = i;\n            break;\n        }\n    }\n    cout << answer << '\\n';\n}\n",
+    "input": "5 8\n5 1 8 3 8",
+    "output": "2",
+    "challenge": "Count every match instead. Test a target at the start, a repeated target and one that never occurs.",
+    "tasks": [
+      "find-the-index-of-the-first-occurrence-in-a-string"
+    ],
+    "url": "https://www.geeksforgeeks.org/dsa/what-is-linear-search/",
+    "resource": "Linear search · GeeksforGeeks",
+    "video": "a6V4QQs5m3E",
+    "videoTitle": "Searching an array in C++"
+  },
+  {
+    "key": "space",
+    "before": "2-3",
+    "sec": "2.3",
+    "title": "Space complexity",
+    "page": 21,
+    "why": "Two solutions may take the same number of steps yet use very different amounts of memory. Compare their peak storage while finding the largest of n numbers.",
+    "steps": [
+      "Total space includes stored input. Auxiliary space means extra working memory beyond the input and any required output. A fixed number of counters takes O(1) extra space.",
+      "Saving n integers in a vector takes O(n) total storage. With four-byte integers, a million entries need roughly four million bytes before overhead. A second copy adds another four million.",
+      "If you only need the maximum, read one number at a time and retain just the best. This uses O(1) working memory and still spends O(n) time reading n values."
+    ],
+    "trace": "For [6, 3, 11, 4] keep 6, then 6, then 11, then 11. Increasing the input to a million entries still requires only one current value and one maximum.",
+    "pitfall": "Creating a fresh length-n vector inside a loop requires O(n) peak space if each old vector is discarded. Keeping n copies at once costs O(n²).",
+    "question": "Given an existing array, what extra space does a second vector holding a copy of each value need?",
+    "answers": [
+      "O(n)",
+      "O(1)",
+      "O(log n)"
+    ],
+    "reason": "Doubling the number of entries doubles storage for the copy.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    if (n <= 0) return 0;\n    int best;\n    cin >> best;\n    for (int i = 1; i < n; i++) {\n        int value;\n        cin >> value;\n        if (value > best) best = value;\n    }\n    cout << best << '\\n';\n}\n",
+    "input": "4\n6 3 11 4",
+    "output": "11",
+    "challenge": "Print the maximum and its first zero-based position without storing the sequence. For this sample print 11 and 2.",
+    "tasks": [
+      "remove-element"
+    ],
+    "url": "https://www.geeksforgeeks.org/dsa/g-fact-86/",
+    "resource": "Space complexity · GeeksforGeeks",
+    "video": "FPu9Uld7W-E",
+    "videoTitle": "Time and space complexity"
+  },
+  {
+    "key": "selection-sort",
+    "before": "3-2",
+    "sec": null,
+    "title": "Selection sort",
+    "page": null,
+    "why": "Selection sort fills one final position at a time. Each new slot receives the smallest value still available.",
+    "steps": [
+      "Split the array mentally into a sorted prefix and the remaining items. Initially the prefix is empty and the next slot is index 0.",
+      "For slot i, assume the smallest remaining entry is at i. Scan the later positions and update the saved index whenever you see a smaller value.",
+      "Swap the smallest entry into slot i, then advance i. No later pass touches earlier slots. The scans take O(n²) comparisons even on sorted input, with at most n − 1 exchanges and O(1) extra space."
+    ],
+    "trace": "Start with [5, 3, 4, 1]. The minimum 1 trades places with 5, giving [1, 3, 4, 5]. The next two passes scan the remaining values but make no exchanges.",
+    "pitfall": "Keep the index of the best candidate until the inner scan ends to perform only one exchange per pass.",
+    "question": "After one ascending selection-sort pass over [6, 2, 5, 1], what is the array?",
+    "answers": [
+      "[1, 2, 5, 6]",
+      "[2, 5, 1, 6]",
+      "[2, 6, 5, 1]"
+    ],
+    "reason": "The smallest item is 1 at index 3. One exchange with index 0 moves the original 6 to the end.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> a(n);\n    for (int i = 0; i < n; i++) cin >> a[i];\n    for (int i = 0; i + 1 < n; i++) {\n        int smallest = i;\n        for (int j = i + 1; j < n; j++) {\n            if (a[j] < a[smallest]) smallest = j;\n        }\n        if (smallest != i) swap(a[i], a[smallest]);\n    }\n    for (int x : a) cout << x << ' ';\n}\n",
+    "input": "4\n5 3 4 1",
+    "output": "1 3 4 5",
+    "challenge": "Change the comparison to select the largest value first. Test [3, 1, 3, 2] and count the exchanges.",
+    "tasks": [
+      "height-checker"
+    ],
+    "url": "https://www.programiz.com/dsa/selection-sort",
+    "resource": "Selection sort · Programiz",
+    "video": "GUDLRan2DWM",
+    "videoTitle": "Selection sort step by step"
+  },
+  {
+    "key": "insertion-sort",
+    "before": "3-2",
+    "sec": null,
+    "title": "Insertion sort",
+    "page": null,
+    "why": "Imagine putting a card into a sorted hand. Insertion sort grows a sorted prefix by shifting larger values one place right to make room.",
+    "steps": [
+      "The first item alone is sorted. At each later index i, copy its value into `key` before shifting anything. The entries before i are already sorted.",
+      "While the preceding value exceeds `key`, copy that value into the open slot and move the slot one place left. Stop at the beginning or when the preceding item is no larger.",
+      "Write `key` into the slot. The sorted prefix gains one item. Sorted input takes O(n) time. Reverse-sorted input can require O(n²) shifts. Only a few variables are needed."
+    ],
+    "trace": "For [3, 6, 7, 4], save 4. Shift 7 right, then 6. Since 3 is smaller, insert 4 after it. The result is [3, 4, 6, 7].",
+    "pitfall": "Check `j > 0` before reading `a[j - 1]`. C++ stops evaluating && if its left side is false. A strict greater-than comparison preserves the order of equal items.",
+    "question": "When inserting 2 into the sorted prefix [1, 3, 4, 8], how many entries move right?",
+    "answers": [
+      "3",
+      "2",
+      "4"
+    ],
+    "reason": "Only 3, 4 and 8 are larger than 2. The 1 stays in position.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> a(n);\n    for (int i = 0; i < n; i++) cin >> a[i];\n    for (int i = 1; i < n; i++) {\n        int key = a[i];\n        int j = i;\n        while (j > 0 && a[j - 1] > key) {\n            a[j] = a[j - 1];\n            j--;\n        }\n        a[j] = key;\n    }\n    for (int x : a) cout << x << ' ';\n}\n",
+    "input": "4\n3 6 7 4",
+    "output": "3 4 6 7",
+    "challenge": "Count shifts on [1, 2, 3, 4] and [4, 3, 2, 1]. Explain why the counts are 0 and 6.",
+    "tasks": [
+      "sort-the-people"
+    ],
+    "url": "https://www.programiz.com/dsa/insertion-sort",
+    "resource": "Insertion sort · Programiz",
+    "video": "i-SKeOcBwko",
+    "videoTitle": "Insertion sort step by step"
+  },
+  {
+    "key": "recursion",
+    "before": "3-2",
+    "sec": "2.1",
+    "title": "Recursion and the call stack",
+    "page": 19,
+    "why": "A recursive function asks itself to solve a smaller version of the same problem. Start by summing the integers from 1 through a small nonnegative n.",
+    "steps": [
+      "Identify the simplest case. The sum of no terms is zero. When `n == 0`, return immediately. This is the base case.",
+      "For positive n, separate the last term. The answer is n plus the sum up to n − 1. Each call has its own local value of n and waits for the smaller sum to return.",
+      "The call stack records which calls are waiting. The most recent call finishes first. Here n + 1 calls take O(n) time and O(n) space for the deepest chain."
+    ],
+    "trace": "Calling sumTo(3) leaves 3 waiting for sumTo(2), then 2 waiting for sumTo(1), then 1 waiting for sumTo(0). Answers travel back as 0, 1, 3 and 6. Only the final 6 is printed.",
+    "pitfall": "Every recursive step must move toward the base case. Even valid recursion can exhaust the call stack on large inputs. Try n between 0 and 100.",
+    "question": "When sumTo(0) starts during sumTo(3), how many sumTo calls are active?",
+    "answers": [
+      "4",
+      "3",
+      "1"
+    ],
+    "reason": "The calls for 3, 2 and 1 are paused while the call for 0 runs. All four are still active.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint sumTo(int n) {\n    if (n == 0) return 0;\n    int smaller = sumTo(n - 1);\n    return n + smaller;\n}\n\nint main() {\n    int n;\n    cin >> n;\n    if (n < 0 || n > 100) return 0;\n    cout << sumTo(n) << '\\n';\n}\n",
+    "input": "3",
+    "output": "6",
+    "challenge": "Print n before the recursive call and again after it returns. For n = 3, predict the order before running.",
+    "tasks": [
+      "fibonacci-number"
+    ],
+    "url": "https://www.programiz.com/cpp-programming/recursion",
+    "resource": "Recursion in C++ · Programiz",
+    "video": "brtbIPXkQKk",
+    "videoTitle": "Recursion and recursive functions in C++"
+  },
+  {
+    "key": "merge",
+    "before": "3-2",
+    "sec": "3.1",
+    "title": "Splitting and merging sorted runs",
+    "page": 27,
+    "why": "Before writing a recursive sort, learn how to put two sorted pieces back together. The smallest unused item is always at the front of one piece.",
+    "steps": [
+      "In the half-open interval [l, r), the first included index is l and the first excluded index is r. Choose `mid = l + (r - l) / 2` to get pieces [l, mid) and [mid, r).",
+      "Assume both pieces are sorted. Track their first unused items with indices i and j. Copy the smaller front to the output and advance only that index. Choose the left item on ties to preserve order.",
+      "Once one side is empty, copy the rest of the other side. Each item moves once. Merging takes O(n) time and O(n) temporary space."
+    ],
+    "trace": "The array [2, 6, 1, 4, 7] splits at index 2. Compare 2 with 1 and take 1. Next take 2, then 4, then 6. The left side is empty, so append 7.",
+    "pitfall": "Splitting an arbitrary array does not guarantee sorted halves. Recursive merge sort divides until each piece has at most one element, then merges the pieces in pairs.",
+    "question": "Which two ranges split [0, 7) at index 3 without gaps or overlap?",
+    "answers": [
+      "[0, 3) and [3, 7)",
+      "[0, 3) and [4, 7)",
+      "[0, 4) and [3, 7)"
+    ],
+    "reason": "The first range ends just before position 3, and the second begins at 3.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    vector<int> a = {2, 6, 1, 4, 7};\n    int n = a.size();\n    int mid = n / 2;\n    int i = 0, j = mid;\n    vector<int> result;\n    while (i < mid && j < n) {\n        if (a[i] <= a[j]) result.push_back(a[i++]);\n        else result.push_back(a[j++]);\n    }\n    while (i < mid) result.push_back(a[i++]);\n    while (j < n) result.push_back(a[j++]);\n    for (int x : result) cout << x << ' ';\n}\n",
+    "input": "",
+    "output": "1 2 4 6 7",
+    "challenge": "Replace the halves with [1, 3, 3] and [2, 3, 5]. Keep all duplicates and verify six sorted entries appear.",
+    "tasks": [
+      "merge-sorted-array"
+    ],
+    "url": "https://www.programiz.com/dsa/merge-sort",
+    "resource": "Merge sort · Programiz",
+    "video": "TzeBrDU-JaY",
+    "videoTitle": "How merge sort works"
+  },
+  {
+    "key": "references",
+    "before": "4-1",
+    "sec": null,
+    "title": "Passing values and references",
+    "page": null,
+    "why": "A helper function can work on a copy of an argument or access the original variable. The parameter declaration tells you which behavior to expect.",
+    "steps": [
+      "A parameter such as `int x` receives a copy. Changing x inside the function leaves the original argument unchanged. A `void` function performs work without returning a value.",
+      "A parameter such as `int& x` gives the function another name for the original variable. Writing to x now changes that variable. The caller still passes the argument in the usual way.",
+      "Copying a large vector takes time and memory. Pass it as `const vector<int>& a` to read the original without copying. Omit const if the function needs to change the vector."
+    ],
+    "trace": "Read 7 into score. The first function adds 1 to a local copy which disappears on return. Printing score still gives 7. The second function changes score itself, so the next print gives 8.",
+    "pitfall": "A range loop written as `for (int x : a)` copies each integer. Use `for (int& x : a)` to modify the stored values.",
+    "question": "Which parameter lets a function update an integer belonging to its caller?",
+    "answers": [
+      "int& x",
+      "int x",
+      "const int& x"
+    ],
+    "reason": "The reference names the caller’s variable, and without const the function can write to it.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nvoid changeCopy(int x) {\n    x++;\n}\nvoid changeOriginal(int& x) {\n    x++;\n}\n\nint main() {\n    int score;\n    cin >> score;\n    changeCopy(score);\n    cout << score << ' ';\n    changeOriginal(score);\n    cout << score << '\\n';\n}\n",
+    "input": "7",
+    "output": "7 8",
+    "challenge": "Write a function that swaps two integers by reference using a temporary variable. Change the parameters to ordinary integers and compare the results.",
+    "tasks": [
+      "reverse-string"
+    ],
+    "url": "https://www.programiz.com/cpp-programming/pointers-function",
+    "resource": "Pass by reference · Programiz",
+    "video": "ao0I1ViVV6U",
+    "videoTitle": "Pass by value and by reference"
+  },
+  {
+    "key": "pointers",
+    "before": "4-1",
+    "sec": null,
+    "title": "Pointers, addresses and null",
+    "page": null,
+    "why": "A pointer stores the address of another object. Following addresses lets you connect objects to form a linked list.",
+    "steps": [
+      "In an expression, `&a` gives the address of a. In `int* p = &a`, the star declares p as a pointer to an integer. At this point p refers to a.",
+      "In an expression, `*p` means the integer at the stored address. This operation is called dereferencing. Writing `*p = 12` changes a itself. Assigning `p = &b` redirects the pointer.",
+      "Set a pointer to `nullptr` when it points to nothing. Check for null before following an optional pointer. The object at the stored address must still be alive."
+    ],
+    "trace": "Initially a is 5 and b is 9. With p pointing to a, adding 2 through *p changes a to 7. Redirecting p to b and multiplying through *p changes b to 18.",
+    "pitfall": "The expressions `p = &b` and `*p = b` have different effects. One changes the stored address. The other copies a value into the object currently pointed to.",
+    "question": "If p points to a and you run *p = 20, what changes?",
+    "answers": [
+      "The value of a",
+      "The address stored in p",
+      "Every integer in scope"
+    ],
+    "reason": "Dereferencing makes the assignment apply to the integer at the address in p.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int a, b;\n    cin >> a >> b;\n    int* p = &a;\n    *p += 2;\n    p = &b;\n    *p *= 2;\n    p = nullptr;\n    cout << a << ' ' << b << '\\n';\n}\n",
+    "input": "5 9",
+    "output": "7 18",
+    "challenge": "Read a choice. Point p at a for 1, at b for 2, and at nullptr otherwise. Increment the selected value only when p is valid.",
+    "tasks": [
+      "move-zeroes"
+    ],
+    "url": "https://www.programiz.com/cpp-programming/pointers",
+    "resource": "Pointers in C++ · Programiz",
+    "video": "slzcWKWCMBg",
+    "videoTitle": "Understanding pointers in C++"
+  },
+  {
+    "key": "nodes",
+    "before": "4-2",
+    "sec": null,
+    "title": "Structures and linked nodes",
+    "page": null,
+    "why": "A node keeps a value together with a link to the next node. Build two nodes by hand so you can see where each address is stored.",
+    "steps": [
+      "Use `struct` to define a type with named fields. In `Node`, the field `value` stores an integer and `next` stores the address of another Node. A pointer has a fixed size even when the chain grows long.",
+      "Create the final node with `next` set to `nullptr`. Create the first node with the address of the final node in its next field. Both nodes live until main finishes.",
+      "Use a dot for a node object, as in `first.value`. Use `head->value` when head is a pointer to a node. This is shorthand for `(*head).value`. Follow a link with `head->next`."
+    ],
+    "trace": "The first node contains 4 and stores the address of the second node. The second contains 9 and a null next pointer. Starting at the first node, one link takes you to 9.",
+    "pitfall": "Only follow `p->next` when p refers to a live node. Even if p itself is valid, its next link may be null.",
+    "question": "What does first.next store after Node first{4, &second}?",
+    "answers": [
+      "The address of second",
+      "A copy of the value 9",
+      "The address of first"
+    ],
+    "reason": "The second initializer fills the pointer field, and &second evaluates to the address of that node.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nstruct Node {\n    int value;\n    Node* next;\n};\n\nint main() {\n    Node second{9, nullptr};\n    Node first{4, &second};\n    Node* head = &first;\n    cout << head->value << ' ';\n    Node* following = head->next;\n    if (following != nullptr) {\n        cout << following->value << '\\n';\n    }\n}\n",
+    "input": "",
+    "output": "4 9",
+    "challenge": "Insert a third node with value 6 between 4 and 9. Print all three values by following links from head.",
+    "tasks": [
+      "convert-binary-number-in-a-linked-list-to-integer"
+    ],
+    "url": "https://www.programiz.com/cpp-programming/structure",
+    "resource": "C++ structures · Programiz",
+    "video": "NobHlGUjV3g",
+    "videoTitle": "Introduction to linked lists"
+  },
+  {
+    "key": "linked-list",
+    "before": "4-2",
+    "sec": null,
+    "title": "Singly linked lists",
+    "page": null,
+    "why": "A singly linked list starts at a head pointer. Each node leads to one successor, and the last leads to null. Practice building the chain in input order and walking it without losing the head.",
+    "steps": [
+      "Create a vector of n nodes upfront so their addresses stay fixed. At first head and tail are null. Head identifies the first node, and tail identifies the last.",
+      "For the first insertion, point head at the new node. For later insertions, connect the old tail to the new node. In either case, advance tail. Each append takes O(1) time after storage is available.",
+      "Walk with a temporary pointer from head, replacing it with its next link each time. A traversal costs O(n). Skip a known successor with `p->next = p->next->next` when both p and its successor exist. To remove the first node, advance head."
+    ],
+    "trace": "Read 8 and make both pointers refer to its node. Append 5 by changing the 8 node’s link. Append 2 by changing the 5 node’s link. Traversal prints 8, 5 and 2. An empty list has a null head and needs no visits.",
+    "pitfall": "Growing the backing vector can move its elements and invalidate their addresses. Allocate every node before linking. The vector owns these nodes, so no manual deletion is needed.",
+    "question": "How many links do you follow from head to reach node four?",
+    "answers": [
+      "3",
+      "4",
+      "1"
+    ],
+    "reason": "Head already points to node one. Each move advances one position, so three moves reach node four.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nstruct Node {\n    int value;\n    Node* next;\n};\n\nint main() {\n    int n;\n    cin >> n;\n    vector<Node> nodes(n);\n    Node* head = nullptr;\n    Node* tail = nullptr;\n    for (int i = 0; i < n; i++) {\n        cin >> nodes[i].value;\n        nodes[i].next = nullptr;\n        if (tail == nullptr) head = &nodes[i];\n        else tail->next = &nodes[i];\n        tail = &nodes[i];\n    }\n    Node* current = head;\n    while (current != nullptr) {\n        cout << current->value << ' ';\n        current = current->next;\n    }\n}\n",
+    "input": "3\n8 5 2",
+    "output": "8 5 2",
+    "challenge": "Remove the first node whose value equals 5. Test a match at the head, a match in the middle, no match and an empty list.",
+    "tasks": [
+      "remove-linked-list-elements"
+    ],
+    "url": "https://www.geeksforgeeks.org/dsa/singly-linked-list-tutorial/",
+    "resource": "Singly linked list tutorial · GeeksforGeeks",
+    "video": "HKfj0l7ndbc",
+    "videoTitle": "Building linked lists in C++"
+  },
+  {
+    "key": "reverse-list",
+    "before": "4-2",
+    "sec": null,
+    "title": "Reversing a linked list",
+    "page": null,
+    "why": "Reverse a list by changing the direction of its links. Leave the stored values untouched and keep only three pointers.",
+    "steps": [
+      "Let `previous` point to the already reversed part, empty at first. Let `current` point to the first node still to process.",
+      "Save `current->next` in `following`. Now redirect the current link toward previous. This places the current node at the front of the reversed part without losing the rest of the original chain.",
+      "Move previous to current and current to following. When current is null, previous is the new head. Each node is processed once, so time is O(n) and extra space is O(1)."
+    ],
+    "trace": "Start with 2, 5, 8. Redirect the link from 2 to null. Then link 5 back to 2. Finally link 8 back to 5. Starting at 8 now visits 8, 5, 2 and stops.",
+    "pitfall": "If you overwrite the next link before saving it, you lose the path to the remaining nodes. Check the order of the four statements inside the loop.",
+    "question": "After reversing a nonempty list, what does the original head have in its next field?",
+    "answers": [
+      "nullptr",
+      "The new head",
+      "Itself"
+    ],
+    "reason": "The original head becomes the last node. Its link is the first one changed, when previous is null.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nstruct Node {\n    int value;\n    Node* next;\n};\nNode* reverseList(Node* current) {\n    Node* previous = nullptr;\n    while (current != nullptr) {\n        Node* following = current->next;\n        current->next = previous;\n        previous = current;\n        current = following;\n    }\n    return previous;\n}\n\nint main() {\n    Node c{8, nullptr};\n    Node b{5, &c};\n    Node a{2, &b};\n    Node* head = reverseList(&a);\n    while (head != nullptr) {\n        cout << head->value << ' ';\n        head = head->next;\n    }\n}\n",
+    "input": "",
+    "output": "8 5 2",
+    "challenge": "Call reverseList twice and verify that you recover the original order. Check what reverseList(nullptr) returns.",
+    "tasks": [
+      "reverse-linked-list"
+    ],
+    "url": "https://www.geeksforgeeks.org/dsa/reverse-a-linked-list/",
+    "resource": "Reversing a linked list · GeeksforGeeks",
+    "video": "sYcOK51hl-A",
+    "videoTitle": "Iterative linked list reversal"
+  },
+  {
+    "key": "fast-slow",
+    "before": "4-2",
+    "sec": "16.4",
+    "title": "Fast and slow pointers",
+    "page": 155,
+    "why": "Find the midpoint in one pass using pointers that move at different speeds. The same idea lets you detect a cycle.",
+    "steps": [
+      "Start slow and fast at the head of an acyclic list. Slow advances one link and fast advances two. After k steps, they have moved k and 2k links respectively.",
+      "Continue only while fast and its next node exist. When the loop ends, slow reaches the middle. For even length, it reaches the second middle. This takes O(n) time and O(1) extra space.",
+      "For cycle detection, compare pointer addresses after each move. Inside a cycle, fast gains one position per iteration and eventually catches slow. If fast reaches the end there is no cycle."
+    ],
+    "trace": "On 4, 7, 9, 2 both start at 4. After one move slow reaches 7 and fast reaches 9. After the second move slow reaches 9 and fast reaches null. The answer is 9.",
+    "pitfall": "Check fast itself before reading fast->next. For cycle detection compare addresses because different nodes may have equal values. Comparing before the first move would always report a cycle.",
+    "question": "Which value does this algorithm select for the list 1, 2, 3, 4, 5, 6?",
+    "answers": [
+      "4",
+      "3",
+      "6"
+    ],
+    "reason": "Fast makes three double moves before reaching null. Slow therefore advances three times from the first node.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nstruct Node {\n    int value;\n    Node* next;\n};\nNode* middle(Node* head) {\n    Node* slow = head;\n    Node* fast = head;\n    while (fast != nullptr && fast->next != nullptr) {\n        slow = slow->next;\n        fast = fast->next->next;\n    }\n    return slow;\n}\n\nint main() {\n    Node d{2, nullptr};\n    Node c{9, &d};\n    Node b{7, &c};\n    Node a{4, &b};\n    Node* mid = middle(&a);\n    if (mid != nullptr) cout << mid->value << '\\n';\n}\n",
+    "input": "",
+    "output": "9",
+    "challenge": "Turn the midpoint function into a cycle check. Link the last node back to the second and test that the two pointers meet. Stop immediately when they meet.",
+    "tasks": [
+      "middle-of-the-linked-list",
+      "linked-list-cycle"
+    ],
+    "url": "https://cp-algorithms.com/others/tortoise_and_hare.html",
+    "resource": "Cycle detection with two pointers · CP-Algorithms",
+    "video": "sGdwSH8RK-o",
+    "videoTitle": "Finding the middle of a linked list"
+  },
+  {
+    "key": "hashing",
+    "before": "4-3",
+    "sec": "4.2",
+    "title": "Hash tables and collisions",
+    "page": 37,
+    "why": "An array gives quick access when keys are small integer positions. A hash table extends this idea to sparse keys by mapping each key into a bucket.",
+    "steps": [
+      "For five buckets and nonnegative keys, try `x % 5` as the bucket number. A bucket is a small collection of entries assigned to the same location.",
+      "Two different keys may land in the same bucket. This is a collision. Keep the original keys and compare them when looking for a match. An occupied bucket alone cannot prove a key is present.",
+      "Use `unordered_set<int>` in C++. Calling `seen.count(x)` checks membership, and `seen.insert(x)` remembers x. A lookup takes O(1) on average but can take O(n) when keys cluster badly."
+    ],
+    "trace": "Keys 7 and 12 both go to bucket 2 in the five-bucket example. Neither repeats. A second 7 matches an existing key. The program uses the library’s hash function and prints the first repeated key, 7.",
+    "pitfall": "A hash set has unspecified order. If you need the smallest key or ordered neighbors, use an ordered set.",
+    "question": "Which key collides with 13 under the rule x % 5 while remaining distinct?",
+    "answers": [
+      "8",
+      "14",
+      "10"
+    ],
+    "reason": "Both 13 and 8 leave remainder 3 when divided by 5.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    unordered_set<int> seen;\n    for (int i = 0; i < n; i++) {\n        int x;\n        cin >> x;\n        if (seen.count(x) > 0) {\n            cout << x << '\\n';\n            return 0;\n        }\n        seen.insert(x);\n    }\n    cout << \"NONE\\n\";\n}\n",
+    "input": "5\n7 12 3 7 12",
+    "output": "7",
+    "challenge": "Given a target, check for target − x among previously seen values before inserting x. Explain why checking first prevents using one position twice.",
+    "tasks": [
+      "contains-duplicate",
+      "two-sum"
+    ],
+    "url": "https://www.programiz.com/dsa/hash-table",
+    "resource": "Hash tables · Programiz",
+    "video": "sfWyugl4JWA",
+    "videoTitle": "Hash tables and dictionaries"
+  },
+  {
+    "key": "frequency",
+    "before": "4-3",
+    "sec": "4.3",
+    "title": "Frequency maps and lookups",
+    "page": 38,
+    "why": "A membership set answers whether a key has appeared. A frequency map also tells you how many times. Use one to find the first value that occurs exactly once.",
+    "steps": [
+      "Keep a vector in original order and an `unordered_map<int, int>` for counts. The first type describes the key, and the second describes its stored value. Reading `freq[x]` for a new key creates a zero count.",
+      "Increment each number’s entry during a first scan. Only after reading all the numbers can you know which ones are unique. An early value may recur later.",
+      "Scan the vector a second time. The first x with `freq[x] == 1` is the answer. With n items and k distinct values, the map uses O(k) extra space and both scans take O(n) expected time."
+    ],
+    "trace": "For 9, 3, 9, 5, 8, 5, the counts are 9 twice, 3 once, 5 twice and 8 once. Reading the sequence again skips 9 and selects 3 before 8.",
+    "pitfall": "Calling `freq.count(x)` checks whether a key exists, so it returns zero or one. Read `freq[x]` for the occurrence count. Map iteration cannot recover the input order.",
+    "question": "If x appears five times and the frequency map is built, what is freq.count(x)?",
+    "answers": [
+      "1",
+      "5",
+      "0"
+    ],
+    "reason": "There is one key x in the map. The value associated with it is 5.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> a(n);\n    unordered_map<int, int> freq;\n    for (int i = 0; i < n; i++) {\n        cin >> a[i];\n        freq[a[i]]++;\n    }\n    for (int x : a) {\n        if (freq[x] == 1) {\n            cout << x << '\\n';\n            return 0;\n        }\n    }\n    cout << \"NONE\\n\";\n}\n",
+    "input": "6\n9 3 9 5 8 5",
+    "output": "3",
+    "challenge": "Print all values that occur exactly once, preserving input order. For the sample expect 3 and 8.",
+    "tasks": [
+      "valid-anagram"
+    ],
+    "url": "https://www.programiz.com/cpp-programming/unordered-map",
+    "resource": "C++ unordered maps · Programiz",
+    "video": "KEs5UyBJ39g",
+    "videoTitle": "Counting frequencies with hashing and maps"
+  },
+  {
+    "key": "stack",
+    "before": "4-5",
+    "sec": "4.5",
+    "title": "Stacks and matching brackets",
+    "page": 41,
+    "why": "A closing bracket must match the most recent opening bracket that is still unmatched. This last-in, first-out rule is exactly how a stack works.",
+    "steps": [
+      "Start with an empty `stack<char>`. Each time you read an opening parenthesis, use `push` to place it on top. The stack now records every unfinished pair.",
+      "For a closing parenthesis, check `empty()`. If the stack is empty, this closing symbol has no partner. Otherwise remove the latest opening with `pop()`. With multiple bracket types, inspect `top()` first to check the match.",
+      "After the scan every opening must have been removed. A stack operation takes constant time, so processing n characters takes O(n) time. In the worst case n openings need O(n) extra space."
+    ],
+    "trace": "For (()) the stack sizes after successive characters are 1, 2, 1 and 0. The expression is balanced. For )( the very first character fails even though opening and closing counts are equal.",
+    "pitfall": "Calling `top()` or `pop()` on an empty stack is invalid. Also check for leftover openings after the final character.",
+    "question": "What remains on the stack after reading the prefix (()?",
+    "answers": [
+      "One opening parenthesis",
+      "Two opening parentheses",
+      "Nothing"
+    ],
+    "reason": "The first two openings are pushed and the closing parenthesis removes just the latest one.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    string s;\n    cin >> s;\n    stack<char> open;\n    for (char c : s) {\n        if (c == '(') open.push(c);\n        else {\n            if (open.empty()) {\n                cout << \"NO\\n\";\n                return 0;\n            }\n            open.pop();\n        }\n    }\n    cout << (open.empty() ? \"YES\" : \"NO\") << '\\n';\n}\n",
+    "input": "(())",
+    "output": "YES",
+    "challenge": "Support square brackets as well. Reject ([)] by checking the type of the opening bracket at the top before popping.",
+    "tasks": [
+      "valid-parentheses"
+    ],
+    "url": "https://www.programiz.com/dsa/stack",
+    "resource": "Stacks · Programiz",
+    "video": "F1F2imiOJfk",
+    "videoTitle": "Introduction to stacks"
+  },
+  {
+    "key": "queue",
+    "before": "4-5",
+    "sec": "4.5",
+    "title": "Queues and arrival order",
+    "page": 42,
+    "why": "A queue serves the oldest waiting item first. This first-in, first-out order helps you track recent requests arriving in time order.",
+    "steps": [
+      "Use `push(x)` to append a timestamp at the back. Read `front()` to inspect the oldest timestamp and `pop()` to remove it. Each operation takes O(1) time.",
+      "For each increasing timestamp t, keep the inclusive interval [t − 3, t]. Remove front entries strictly smaller than t − 3. Once the front is recent enough, every later entry is too.",
+      "The remaining queue size is the number of recent requests. Even if one iteration removes many entries, each request enters once and leaves at most once, giving O(n) total time."
+    ],
+    "trace": "Requests arrive at 1, 2, 4 and 6. At time 4 the interval [1, 4] includes all three calls so far. At time 6, timestamps 1 and 2 expire, leaving 4 and 6.",
+    "pitfall": "A timestamp equal to the lower bound still counts. Use a strict comparison, and check that a queue has an entry before accessing its front.",
+    "question": "Which timestamp is removed first from a queue receiving 2, 5 and 9 in order?",
+    "answers": [
+      "2",
+      "9",
+      "5"
+    ],
+    "reason": "The first arrival sits at the front. Later arrivals join behind it.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    queue<int> calls;\n    for (int i = 0; i < n; i++) {\n        int t;\n        cin >> t;\n        calls.push(t);\n        while (!calls.empty() && calls.front() < t - 3) {\n            calls.pop();\n        }\n        cout << calls.size() << ' ';\n    }\n}\n",
+    "input": "4\n1 2 4 6",
+    "output": "1 2 3 2",
+    "challenge": "Read the window length as another input. Change it to 3000 for the linked recent-calls exercise.",
+    "tasks": [
+      "number-of-recent-calls"
+    ],
+    "url": "https://www.programiz.com/dsa/queue",
+    "resource": "Queues · Programiz",
+    "video": "XuCbpw6Bj1U",
+    "videoTitle": "Introduction to queues"
+  },
+  {
+    "key": "deque",
+    "before": "4-5",
+    "sec": "4.5",
+    "title": "Deques and both ends",
+    "page": 42,
+    "why": "A deque is a double-ended queue. It lets you add or remove entries from either end in constant time. Use it to check whether a word reads the same in both directions.",
+    "steps": [
+      "Push each letter at the back to preserve its original order. The first and last letters are now available as `front()` and `back()`.",
+      "Compare both ends while at least two characters remain. Different letters prove the word is not a palindrome. Matching letters can be removed with `pop_front()` and `pop_back()`.",
+      "An empty deque or a single middle character means every pair matched. Each letter enters and leaves at most once. This takes O(n) time and O(n) extra memory. Two indices on the original string could reduce the extra space to O(1)."
+    ],
+    "trace": "For level, the first and last l match. Remove them to get eve. Remove the matching e characters to leave v. The single middle character needs no partner.",
+    "pitfall": "If only one letter remains, popping twice would remove from an empty deque. Continue only while size is greater than one.",
+    "question": "Starting with [2, 3], what does push_front(1) followed by pop_back() leave?",
+    "answers": [
+      "[1, 2]",
+      "[2, 3]",
+      "[1, 3]"
+    ],
+    "reason": "Adding 1 at the front makes [1, 2, 3]. Removing the back discards 3.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    string word;\n    cin >> word;\n    deque<char> letters;\n    for (char c : word) letters.push_back(c);\n    while (letters.size() > 1) {\n        if (letters.front() != letters.back()) {\n            cout << \"NO\\n\";\n            return 0;\n        }\n        letters.pop_front();\n        letters.pop_back();\n    }\n    cout << \"YES\\n\";\n}\n",
+    "input": "level",
+    "output": "YES",
+    "challenge": "Repeat the palindrome check using two indices without copying the word. Compare the two approaches on a one-letter word and on abba.",
+    "tasks": [
+      "design-circular-deque"
+    ],
+    "url": "https://www.programiz.com/dsa/deque",
+    "resource": "Double-ended queues · Programiz",
+    "video": "IowoDH9wSMg",
+    "videoTitle": "Introduction to deques"
+  },
+  {
+    "key": "heap",
+    "before": "4-6",
+    "sec": "4.5",
+    "title": "Binary heaps",
+    "page": 42,
+    "why": "When new values keep arriving, a max heap lets you read the largest immediately. It stores a tree in an array and restores order along one path after an insertion.",
+    "steps": [
+      "Imagine filling a binary tree one level at a time from left to right. Store its root at index 0. The children of index i are at 2i + 1 and 2i + 2 when present. The parent of any positive index i is at (i − 1) / 2 using integer division.",
+      "In a max heap every parent is at least as large as its children. Append a value at the next available position. If it exceeds its parent, exchange them. Repeat until the rule holds or the new value reaches the root.",
+      "Each exchange climbs one level, giving O(log n) worst-case comparisons per insertion. Reading the maximum at index 0 takes O(1). To remove it, move the last item to the root and swap it down with the larger child until order returns."
+    ],
+    "trace": "Insert 4, then 2 to get [4, 2]. Insert 7 at index 2 and exchange it with 4 at index 0. Inserting 6 under 2 then swaps those two, giving [7, 6, 4, 2].",
+    "pitfall": "Heap order only compares parents and their children. A sibling can be larger or smaller than its neighbor. The array need not be fully sorted.",
+    "question": "In a zero-based binary heap, which index is the parent of index 6?",
+    "answers": [
+      "2",
+      "3",
+      "5"
+    ],
+    "reason": "The formula gives (6 − 1) / 2. Integer division drops the fraction, giving 2.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> heap;\n    heap.reserve(n);\n    for (int i = 0; i < n; i++) {\n        int x;\n        cin >> x;\n        heap.push_back(x);\n        int child = i;\n        while (child > 0) {\n            int parent = (child - 1) / 2;\n            if (heap[parent] >= heap[child]) break;\n            swap(heap[parent], heap[child]);\n            child = parent;\n        }\n    }\n    for (int x : heap) cout << x << ' ';\n}\n",
+    "input": "4\n4 2 7 6",
+    "output": "7 6 4 2",
+    "challenge": "Reverse the comparison so that smaller values move upward. Verify that the root becomes 2 for the same input.",
+    "tasks": [
+      "last-stone-weight"
+    ],
+    "url": "https://www.programiz.com/dsa/heap-data-structure",
+    "resource": "Heap structure and operations · Programiz",
+    "video": "WCm3TqScBM8",
+    "videoTitle": "Binary max heaps and insertion"
+  }
+]

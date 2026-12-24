@@ -1,0 +1,146 @@
+{
+  "build-array-from-permutation": {
+    "name": "Build Array from Permutation",
+    "input": "4\n2 0 3 1",
+    "output": "3 2 1 0",
+    "prompt": "Read n (1 to 1000) and a permutation a of integers 0 through n − 1. For each index i in order, print a[a[i]]. Read each answer from the original array and separate results with spaces."
+  },
+  "running-sum-of-1d-array": {
+    "name": "Running Sum of 1d Array",
+    "input": "5\n2 -1 4 0 3",
+    "output": "2 1 5 5 8",
+    "prompt": "Read n (1 to 1000) followed by n integers between −10000 and 10000. After each value print the total of all values seen so far, with spaces between results."
+  },
+  "to-lower-case": {
+    "name": "To Lower Case",
+    "input": "Code42XYZ",
+    "output": "code42xyz",
+    "prompt": "Read one nonempty word of up to 100 English letters and digits. Print the word after changing every uppercase letter to lowercase and preserving all other characters."
+  },
+  "concatenation-of-array": {
+    "name": "Concatenation of Array",
+    "input": "4\n7 4 1 8",
+    "output": "7 4 1 8 7 4 1 8",
+    "prompt": "Read n (1 to 1000) followed by n positive integers up to 1000. Build an array of two consecutive copies in the original order. Print its 2n entries with spaces."
+  },
+  "find-the-index-of-the-first-occurrence-in-a-string": {
+    "name": "Find the Index of the First Occurrence in a String",
+    "input": "abacaba aca",
+    "output": "2",
+    "prompt": "Read a text and a pattern, both nonempty lowercase words of up to 10000 letters. Print the zero-based start of the first consecutive match, or −1 if there is none. Try checking each possible start independently."
+  },
+  "remove-element": {
+    "name": "Remove Element",
+    "input": "6 3\n3 8 2 3 9 3",
+    "output": "3\n8 2 9",
+    "prompt": "Read n (0 to 100), a target, then n integers, all values between 0 and 100. Keep only entries unequal to the target, preserving their order in this exercise. Print the remaining count, then the retained entries with spaces on a new line. Use constant extra space."
+  },
+  "height-checker": {
+    "name": "Height Checker",
+    "input": "5\n4 2 3 2 5",
+    "output": "2",
+    "prompt": "Read n (1 to 100) and n heights between 1 and 100. Make a copy and sort it from smallest to largest. Print how many positions differ between the original and the sorted copy. Try selection sort."
+  },
+  "sort-the-people": {
+    "name": "Sort the People",
+    "input": "4\nAsha Dev Tara Jai\n153 171 160 169",
+    "output": "Dev Jai Tara Asha",
+    "prompt": "Read n (1 to 1000), n single-word names and n distinct integer heights from 1 to 100000. Each height belongs to the name at the same index. Print the names from tallest to shortest with spaces. Shift both arrays together."
+  },
+  "fibonacci-number": {
+    "name": "Fibonacci Number",
+    "input": "7",
+    "output": "13",
+    "prompt": "Read n from 0 to 30. Start with F(0) = 0 and F(1) = 1. Each later term is the sum of the previous two. Print F(n). Try writing a recursive function and counting its calls for n = 5."
+  },
+  "merge-sorted-array": {
+    "name": "Merge Sorted Array",
+    "input": "3 4\n2 4 9\n1 3 4 8",
+    "output": "1 2 3 4 4 8 9",
+    "prompt": "Read lengths m and n with 1 ≤ m + n ≤ 200. Read m integers for A and n integers for B, both in nondecreasing order. Allocate m + n slots in A. Merge B into A without a third array and print the sorted entries with spaces."
+  },
+  "reverse-string": {
+    "name": "Reverse String",
+    "input": "coding",
+    "output": "gnidoc",
+    "prompt": "Read a nonempty word of up to 100000 English letters. Reverse its characters in place and print the result. Use constant extra space. Try writing a function that accepts the string by reference."
+  },
+  "move-zeroes": {
+    "name": "Move Zeroes",
+    "input": "7\n0 8 0 1 3 0 5",
+    "output": "8 1 3 5 0 0 0",
+    "prompt": "Read n (1 to 10000) and n signed 32-bit integers. Move every zero to the end of the same array and preserve the order of the nonzero values. Print the array with spaces. Use constant extra space."
+  },
+  "convert-binary-number-in-a-linked-list-to-integer": {
+    "name": "Convert Binary Number in a Linked List to Integer",
+    "input": "5\n1 0 1 1 0",
+    "output": "22",
+    "prompt": "Read n (1 to 30) followed by n digits, each 0 or 1. Build a linked list with one digit per node in input order. Start at the head with total zero. Double the total and add the current digit at every node. Print the final decimal integer."
+  },
+  "remove-linked-list-elements": {
+    "name": "Remove Linked List Elements",
+    "input": "6 4\n4 1 4 4 2 4",
+    "output": "1 2",
+    "prompt": "Read n (0 to 10000), a target, then n values between 1 and 50. Build a singly linked list in order. Remove every node matching the target by changing links. Print remaining values with spaces, or EMPTY if none remain."
+  },
+  "reverse-linked-list": {
+    "name": "Reverse Linked List",
+    "input": "4\n8 3 9 1",
+    "output": "1 9 3 8",
+    "prompt": "Read n (0 to 5000) and n integers between −5000 and 5000. Build a singly linked list in order. Reverse its links using constant extra space. Walk from the new head and print values with spaces, or EMPTY for an empty list."
+  },
+  "middle-of-the-linked-list": {
+    "name": "Middle of the Linked List",
+    "input": "6\n9 7 6 2 4 3",
+    "output": "2 4 3",
+    "prompt": "Read n (1 to 100) and n positive integers up to 100. Build a singly linked list in order. Find the middle node in one pass, choosing the second middle for even lengths. Print all values from there to the end with spaces."
+  },
+  "contains-duplicate": {
+    "name": "Contains Duplicate",
+    "input": "5\n9 7 2 7 6",
+    "output": "true",
+    "prompt": "Read n (1 to 100000) and n integers of absolute value at most one billion. Print true if any value appears at least twice. Otherwise print false. Aim for linear average running time."
+  },
+  "valid-anagram": {
+    "name": "Valid Anagram",
+    "input": "listen silent",
+    "output": "true",
+    "prompt": "Read two nonempty lowercase English words of at most 50000 letters each. Print true if you can rearrange one to form the other, preserving every letter count. Otherwise print false."
+  },
+  "valid-parentheses": {
+    "name": "Valid Parentheses",
+    "input": "{[()]}()",
+    "output": "true",
+    "prompt": "Read a nonempty sequence of at most 10000 round, square and curly brackets. Print true if every closing bracket matches the most recent unmatched opening bracket and no opening brackets remain. Otherwise print false."
+  },
+  "number-of-recent-calls": {
+    "name": "Number of Recent Calls",
+    "input": "5\n10 15 3010 3011 7000",
+    "output": "1 2 3 3 1",
+    "prompt": "Read n (1 to 10000), then n strictly increasing positive timestamps up to one billion in milliseconds. After each time t, print the number of calls in the inclusive interval [t − 3000, t], including this call. Separate counts with spaces."
+  },
+  "design-circular-deque": {
+    "name": "Design Circular Deque",
+    "input": "2 9\npushBack 5\npushFront 9\npushBack 8\nfront\nback\npopFront\nfront\npopBack\nback",
+    "output": "true\ntrue\nfalse\n9\n5\ntrue\n5\ntrue\n-1",
+    "prompt": "Read capacity k (1 to 1000) and operation count q (1 to 2000). Start empty. For pushFront x or pushBack x, insert x (0 to 1000) unless full. For popFront or popBack, remove that end unless empty. Print true for a successful change and false otherwise. For front or back print the value there, or −1 if empty. Print one answer per line. Implement with a fixed array and wrapping indices."
+  },
+  "last-stone-weight": {
+    "name": "Last Stone Weight",
+    "input": "5\n8 6 4 3 1",
+    "output": "0",
+    "prompt": "Read n (1 to 30) and n weights from 1 to 1000. Repeatedly remove the two largest weights. If they differ, put their positive difference back. Stop when fewer than two remain. Print the last weight, or 0 if all were removed."
+  },
+  "two-sum": {
+    "name": "Two Sum",
+    "input": "5 10\n3 2 7 1 5",
+    "output": "0 2",
+    "prompt": "Read n (2 to 10000), a target, then n integers. All magnitudes are at most one billion. Exactly one pair of different positions has the requested sum. Print their zero-based indices in increasing order separated by a space."
+  },
+  "linked-list-cycle": {
+    "name": "Linked List Cycle",
+    "input": "5 2\n6 4 2 8 7",
+    "output": "true",
+    "prompt": "Read n (0 to 10000), an index p, then n integers. Create nodes in order. If p is −1, the list ends at null. Otherwise the last node points to node p, indexed from zero. Pass only the head to a cycle-detection function and print true or false. Use constant extra space for detection."
+  }
+}

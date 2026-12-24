@@ -1,0 +1,574 @@
+[
+  {
+    "key": "recursion-tree",
+    "before": "5-1",
+    "sec": null,
+    "page": null,
+    "title": "Tracing a recursion tree",
+    "tasks": [
+      "fibonacci-number"
+    ],
+    "url": "https://www.programiz.com/cpp-programming/recursion",
+    "resource": "C++ recursion · Programiz",
+    "video": "yVdKa8dnKiE",
+    "videoTitle": "Recursion trees and stack space",
+    "why": "What happens when a function calls itself twice? A recursion tree shows every call, while the call stack holds just the unfinished calls on the current branch.",
+    "steps": [
+      "Draw a box for a call to count the binary strings of length n. With no positions left, there is exactly one completion, the empty suffix. Return 1 here. This stopping rule is the base case.",
+      "Otherwise, choose 0 or 1 for the next position. Each choice leaves n − 1 positions. Draw one child call per choice. The parent pauses while the first child runs, records its answer, then calls the second.",
+      "Add the children’s answers because their first bits differ. Each level doubles the calls. There are 2ⁿ leaves but only n + 1 calls on the deepest active path, so time is O(2ⁿ) and extra space is O(n)."
+    ],
+    "trace": "At n = 2 the first child counts 00 and 01, returning 2. Its stack frame disappears. The second child counts 10 and 11 and also returns 2. The root returns 4. These calls repeat work deliberately so you can trace it.",
+    "pitfall": "Returning 0 at the base case would say there are no valid ways to finish a completed string. Every addition above it would also give zero.",
+    "question": "For n = 3, how many calls are active at the first base case?",
+    "answers": [
+      "4",
+      "8",
+      "15"
+    ],
+    "reason": "The stack contains calls for lengths 3, 2, 1 and 0. Eight is the number of completed strings across all branches.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nlong long countStrings(int n) {\n    if (n == 0) return 1;\n    long long zero = countStrings(n - 1);\n    long long one = countStrings(n - 1);\n    return zero + one;\n}\n\nint main() {\n    int n; cin >> n; // Use 0 to 20\n    cout << countStrings(n);\n}\n",
+    "input": "2",
+    "output": "4",
+    "challenge": "Print n on entry to each call. For n = 2 the order should be 2 1 0 0 1 0 0. Then replace the two identical calls with one call whose result you double."
+  },
+  {
+    "key": "grid-indexing",
+    "before": "5-3",
+    "sec": null,
+    "page": null,
+    "title": "Rows, columns and grid boundaries",
+    "tasks": [
+      "richest-customer-wealth"
+    ],
+    "url": "https://www.programiz.com/cpp-programming/multidimensional-arrays",
+    "resource": "Multidimensional arrays · Programiz",
+    "video": "1CdolnvxLs0",
+    "videoTitle": "Introduction to 2D arrays in C++",
+    "why": "A grid is an array of rows. Once you can locate a square and enumerate its valid neighbors, the same indexing works on chessboards, mazes and DP tables.",
+    "steps": [
+      "Read rows and columns separately. A vector of rows called g has g.size() rows. The expression g[r] selects one row and g[r][c] selects its column c. With zero-based indexing the last cell is (rows − 1, cols − 1).",
+      "A step up changes the row by −1. A step right changes the column by +1. Store four paired changes in dr and dc and use the same direction index for both.",
+      "Before touching g[nr][nc], require 0 ≤ nr < rows and 0 ≤ nc < cols. In C++ write the four tests with &&. Reading the grid takes O(rows × cols) time and checking one cell takes O(1)."
+    ],
+    "trace": "On a 2 by 4 board, start at (0,2), the third cell of the first row. Up leaves the board. Down, left and right reach 7, 2 and 4, so the neighbor sum is 13.",
+    "pitfall": "Checking the column against the row count fails on rectangular boards. Also use two separate comparisons for each coordinate because C++ evaluates a chained comparison from left to right.",
+    "question": "Which is the bottom-right cell in a 3 by 5 grid?",
+    "answers": [
+      "(2,4)",
+      "(4,2)",
+      "(3,5)"
+    ],
+    "reason": "There are three row indices from 0 to 2 and five column indices from 0 to 4.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int rows, cols; cin >> rows >> cols;\n    vector<vector<int>> g(rows, vector<int>(cols));\n    for (auto &row : g)\n        for (int &x : row) cin >> x;\n    int r, c; cin >> r >> c;\n    int dr[] = {-1, 1, 0, 0};\n    int dc[] = {0, 0, -1, 1};\n    long long sum = 0;\n    for (int k = 0; k < 4; ++k) {\n        int nr = r + dr[k], nc = c + dc[k];\n        if (nr >= 0 && nr < rows && nc >= 0 && nc < cols)\n            sum += g[nr][nc];\n    }\n    cout << sum;\n}\n",
+    "input": "2 4\n1 2 3 4\n5 6 7 8\n0 2",
+    "output": "13",
+    "challenge": "Test the top-left cell. Its sum is 7. Then add the four diagonal moves and check that the new sum is 13."
+  },
+  {
+    "key": "undo",
+    "before": "5-3",
+    "sec": null,
+    "page": null,
+    "title": "Choose, explore and undo",
+    "tasks": [
+      "generate-parentheses"
+    ],
+    "url": "https://www.programiz.com/dsa/backtracking-algorithm",
+    "resource": "Backtracking · Programiz",
+    "video": "PAMgpajTnYI",
+    "videoTitle": "Generate Parentheses with backtracking",
+    "why": "Recursive calls can share one partially built answer. To let the next branch start cleanly, every branch must return the partial answer to exactly the state it received.",
+    "steps": [
+      "Pass the string by reference so each recursive call sees the same edits. At the start of each call, the string contains only the choices made along the path to that call.",
+      "Append a candidate, explore all completions of that prefix, then remove the last character with pop_back(). The removal belongs inside the loop, after the recursive call.",
+      "When the prefix reaches the requested length, print it and return. Its caller will undo the most recent append. For length n, printing all 2ⁿ strings costs O(n·2ⁿ) time and the active prefix needs O(n) space."
+    ],
+    "trace": "For n = 2 the first branch appends A twice and prints AA. Removing the second A restores A. Appending B prints AB. After the whole A branch finishes, the prefix is empty and the next branch can start with B.",
+    "pitfall": "If a branch marks a square or a number as used, restore that mark too. Local variables passed by value reset on return, but shared state stays changed until you undo it.",
+    "question": "After a call explores all completions starting with AB, what must that call leave in the shared string for its caller?",
+    "answers": [
+      "AB",
+      "An empty string",
+      "The final completed answer"
+    ],
+    "reason": "The caller owns the existing prefix AB. Each call is responsible for removing only its own additions.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nvoid build(int n, string &prefix) {\n    if (int(prefix.size()) == n) {\n        cout << prefix << '\\n';\n        return;\n    }\n    for (char ch : string(\"AB\")) {\n        prefix.push_back(ch);\n        build(n, prefix);\n        prefix.pop_back();\n    }\n}\n\nint main() {\n    int n; cin >> n; // Use 1 to 12\n    string prefix;\n    build(n, prefix);\n}\n",
+    "input": "2",
+    "output": "AA\nAB\nBA\nBB",
+    "challenge": "Skip the choice B if the prefix already ends in B. For n = 3 you should print five strings. Then try the parentheses exercise using counts of opens and closes."
+  },
+  {
+    "key": "greedy-proof",
+    "before": "6-1",
+    "sec": null,
+    "page": null,
+    "title": "Testing and proving a greedy choice",
+    "tasks": [
+      "assign-cookies",
+      "1090"
+    ],
+    "url": "https://usaco.guide/bronze/intro-greedy",
+    "resource": "Introduction to greedy algorithms · USACO Guide",
+    "video": "hVhOeaONg1Y",
+    "videoTitle": "Interval scheduling and exchange arguments",
+    "why": "A greedy algorithm makes a permanent local decision. A proof must explain why some optimal solution can start with that exact decision. Try selecting the largest possible number of items within a budget.",
+    "steps": [
+      "Sort positive prices and pick the cheapest remaining item whenever affordable. Try to break the rule on small cases. Also check the objective. Maximizing total value instead of item count changes the problem.",
+      "For the proof, take a purchase with maximum item count. If it skipped the cheapest item, exchange any purchased item for the cheapest one. The cost cannot rise and the count stays the same. So an optimum containing our choice exists whenever we can buy anything.",
+      "Remove that item and subtract its price. The remaining task has the same form, so repeat the argument. Once the cheapest remaining item is too expensive, every remaining item is. Sorting costs O(n log n)."
+    ],
+    "trace": "With budget 8 and prices 5, 4, 2, 1, buying 5, 2, 1 gives three items. Swapping 5 for 4 keeps three items and saves one unit. The sorted strategy takes 1, 2, 4 and cannot afford 5.",
+    "pitfall": "A successful dry run is evidence for one input. An exchange argument must preserve feasibility and the objective for an arbitrary optimum.",
+    "question": "What must the exchange prove when maximizing the number purchased?",
+    "answers": [
+      "The new selection is affordable and has the same count",
+      "The greedy choice occurs in every optimum",
+      "The new selection always spends the full budget"
+    ],
+    "reason": "Showing that one optimum can be made to agree with the choice is enough. There may be many optimal selections.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n; long long budget;\n    cin >> n >> budget;\n    vector<int> price(n);\n    for (int &x : price) cin >> x;\n    sort(price.begin(), price.end());\n    int bought = 0;\n    for (int x : price) {\n        if (x > budget) break;\n        budget -= x;\n        ++bought;\n    }\n    cout << bought;\n}\n",
+    "input": "4 8\n5 4 2 1",
+    "output": "3",
+    "challenge": "Change the goal to spending as much of the budget as possible. Find prices where cheapest-first fails with a budget of 5, then explain which part of the proof breaks."
+  },
+  {
+    "key": "tree-basics",
+    "before": "6-5",
+    "sec": null,
+    "page": null,
+    "title": "Roots, children and leaves",
+    "tasks": [
+      "maximum-depth-of-binary-tree"
+    ],
+    "url": "https://www.programiz.com/dsa/trees",
+    "resource": "Tree data structure · Programiz",
+    "video": "qH6yxkw0u78",
+    "videoTitle": "Introduction to trees",
+    "why": "A rooted tree represents nested choices. In a binary tree, each node has at most a left child and a right child. In a coding tree, the choices on a path can spell a binary code.",
+    "steps": [
+      "Number the nodes from 1 and reserve 0 for a missing child. Node 1 is our root. Every other node has exactly one parent. A node without children is a leaf.",
+      "Store the left and right child IDs for each node. Starting at the root, follow each present child once. A node’s depth is its number of edges from the root. The root has depth zero.",
+      "To count leaves, return 0 for a missing child and 1 for a leaf. For any internal node, add the counts from its two children. This traversal takes O(n) time and O(height + 1) call stack space."
+    ],
+    "trace": "The root has children 2 and 3. Node 2 is a leaf and node 3 has leaves 4 and 5. The left subtree contributes 1 and the right contributes 2. The whole tree has three leaves.",
+    "pitfall": "A node with only one child is still internal. A missing child is a placeholder, so counting missing child IDs instead of leaves gives a different result.",
+    "question": "If the root is the only node, how many leaves are there?",
+    "answers": [
+      "1",
+      "0",
+      "2"
+    ],
+    "reason": "The root has no children, so it satisfies the definition of a leaf.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n; cin >> n;\n    vector<int> left(n+1), right(n+1);\n    for (int u = 1; u <= n; ++u)\n        cin >> left[u] >> right[u];\n    function<int(int)> leaves = [&](int u) {\n        if (u == 0) return 0;\n        if (!left[u] && !right[u]) return 1;\n        return leaves(left[u]) + leaves(right[u]);\n    };\n    cout << leaves(n ? 1 : 0);\n}\n",
+    "input": "5\n2 3\n0 0\n4 5\n0 0\n0 0",
+    "output": "3",
+    "challenge": "Pass a depth argument starting at zero. At each leaf print its ID and depth. Then find the largest leaf depth."
+  },
+  {
+    "key": "dp-state",
+    "before": "7-1",
+    "sec": null,
+    "page": null,
+    "title": "Defining a DP state and transition",
+    "tasks": [
+      "climbing-stairs"
+    ],
+    "url": "https://usaco.guide/gold/intro-dp",
+    "resource": "Introduction to dynamic programming · USACO Guide",
+    "video": "3GzA0mz6wp0",
+    "videoTitle": "Climbing stairs with one-dimensional DP",
+    "why": "Many different move sequences reach the same stair. Dynamic programming begins by asking what information a smaller problem needs, and how its answer can help with a larger one.",
+    "steps": [
+      "Write a precise sentence for the state. Let ways(i) count the ordered sequences of one-step and two-step moves that reach exactly stair i from 0. Since future moves depend only on the present stair, we can group all ways to reach it.",
+      "Classify each sequence by its last move. A one-step move came from i − 1 and a two-step move came from i − 2. These cases cannot overlap, so the transition adds their counts.",
+      "Specify base cases. There is one empty sequence to reach 0, and one way to reach 1. The recursive program below mirrors the formula but repeatedly solves the same states. Use small inputs until you store the answers."
+    ],
+    "trace": "At stair 3, a final one-step move can follow [1,1] or [2]. A final two-step move can follow [1]. That gives [1,1,1], [2,1] and [1,2]. Calling ways(4) will need ways(2) twice.",
+    "pitfall": "The operator depends on the question. Counting disjoint alternatives calls for addition. Finding the fewest moves calls for one plus the minimum predecessor cost.",
+    "question": "If moves of size 3 also become legal, what changes for i ≥ 3?",
+    "answers": [
+      "Add ways(i − 3) to the transition",
+      "Multiply the answer by 3",
+      "Subtract ways(i − 1)"
+    ],
+    "reason": "Every sequence ending in a three-step move corresponds to exactly one sequence reaching i − 3. It has a different last move from the other groups.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nlong long ways(int i) {\n    if (i == 0 || i == 1) return 1;\n    return ways(i - 1) + ways(i - 2);\n}\n\nint main() {\n    int n; cin >> n; // Use 0 to 25\n    cout << ways(n);\n}\n",
+    "input": "4",
+    "output": "5",
+    "challenge": "Write out the recursion tree for ways(5). Circle all calls for the same stair. Then allow a jump of size 3 and verify that ways(4) becomes 7."
+  },
+  {
+    "key": "tabulation",
+    "before": "7-1",
+    "sec": null,
+    "page": null,
+    "title": "Building a table from the base cases",
+    "tasks": [
+      "min-cost-climbing-stairs",
+      "climbing-stairs"
+    ],
+    "url": "https://cp-algorithms.com/dynamic_programming/intro-to-dp.html",
+    "resource": "Introduction to DP · CP-Algorithms",
+    "video": "tyB0ztf0DNY",
+    "videoTitle": "Memoization, tabulation and space optimization",
+    "why": "The recursion tree for climbing stairs asks for the same smaller answer many times. Bottom-up tabulation computes each answer once in an order that guarantees its inputs are ready.",
+    "steps": [
+      "Allocate n + 1 entries because the state labels run from 0 through n. Store 1 in ways[0]. If n is positive, also store 1 in ways[1]. These are the answers you know without a transition.",
+      "For each i from 2 to n, the smaller entries i − 1 and i − 2 are already complete. Add them and write the answer to ways[i]. Before every iteration, all earlier positions hold their final values.",
+      "Read ways[n] as the answer. There are n + 1 states with constant work per state, so time and space are both O(n). This example prints the entire table to expose the intermediate answers."
+    ],
+    "trace": "For n = 5, begin with 1 1. At index 2 add 1 + 1 to get 2. Continue with 2 + 1 = 3, 3 + 2 = 5 and 5 + 3 = 8. The result is 8 without any recursive calls.",
+    "pitfall": "Filling this table from n down to 2 would read uncomputed entries. For other problems the correct order may be decreasing, so identify dependencies before choosing loop direction.",
+    "question": "Why does this table need six entries when n = 5?",
+    "answers": [
+      "It includes the starting state at 0",
+      "It stores one extra copy of the result",
+      "Every move has two choices"
+    ],
+    "reason": "The states are 0, 1, 2, 3, 4 and 5. Index 5 would be outside a vector of length 5.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n; cin >> n; // Use 0 to 45\n    vector<long long> ways(n + 1);\n    ways[0] = 1;\n    if (n >= 1) ways[1] = 1;\n    for (int i = 2; i <= n; ++i)\n        ways[i] = ways[i-1] + ways[i-2];\n    for (int i = 0; i <= n; ++i) {\n        if (i > 0) cout << ' ';\n        cout << ways[i];\n    }\n}\n",
+    "input": "5",
+    "output": "1 1 2 3 5 8",
+    "challenge": "Make stair 3 forbidden by setting its entry to 0 when you reach it. You may jump over it. Check that stair 5 now has only two valid routes."
+  },
+  {
+    "key": "rolling-dp",
+    "before": "7-1",
+    "sec": null,
+    "page": null,
+    "title": "Keeping only the states you still need",
+    "tasks": [
+      "house-robber",
+      "min-cost-climbing-stairs"
+    ],
+    "url": "https://cp-algorithms.com/dynamic_programming/intro-to-dp.html",
+    "resource": "Bottom-up DP and memory use · CP-Algorithms",
+    "video": "73r3KWiEvyk",
+    "videoTitle": "House Robber with dynamic programming",
+    "why": "Suppose a row of boxes has rewards and you cannot choose adjacent boxes. You can find the best total without storing the whole table, because each new answer uses just the previous two.",
+    "steps": [
+      "Define best(i) as the largest sum from the first i boxes. Skipping box i gives best(i − 1). Taking it earns its reward plus best(i − 2), because the previous box must be skipped.",
+      "Start both stored totals at zero because taking nothing is allowed. Before reading the next reward, newer holds the best total so far and older holds the best total before the preceding box.",
+      "Compute current = max(newer, older + reward) before changing either total. Then shift newer into older and current into newer. Reading rewards as they arrive gives O(n) time and O(1) extra memory."
+    ],
+    "trace": "For 4, 5, 4 the best totals are 4, 5, 8. At the last box, skipping would keep 5. Taking it adds 4 to the first total 4. The two outer boxes beat the larger middle box.",
+    "pitfall": "Updating older too early lets the current box borrow a total that may already include its neighbor. If you later need the chosen indices, a full table is easier to trace backwards.",
+    "question": "Which total may be added when you take box i?",
+    "answers": [
+      "best(i − 2)",
+      "best(i − 1)",
+      "best(i)"
+    ],
+    "reason": "The neighboring box i − 1 must be excluded. The prefix ending at i − 2 is still unrestricted.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n; cin >> n;\n    long long older = 0, newer = 0;\n    for (int i = 1; i <= n; ++i) {\n        long long reward; cin >> reward;\n        long long current = max(newer, older + reward);\n        older = newer;\n        newer = current;\n    }\n    cout << newer;\n}\n",
+    "input": "3\n4 5 4",
+    "output": "8",
+    "challenge": "Rewrite the previous lesson’s stair-counting program with two variables. Check n = 0 and n = 1 before testing larger values."
+  },
+  {
+    "key": "mono-stack",
+    "before": "8-3",
+    "sec": null,
+    "page": null,
+    "title": "A stack of unanswered positions",
+    "tasks": [
+      "daily-temperatures",
+      "1645"
+    ],
+    "url": "https://usaco.guide/gold/stacks",
+    "resource": "Monotonic stacks · USACO Guide",
+    "video": "cTBiBSnjO3c",
+    "videoTitle": "Daily Temperatures and monotonic stacks",
+    "why": "For every position, find the first strictly larger value to its right. Instead of scanning ahead from every position, keep a stack of earlier positions waiting for an answer.",
+    "steps": [
+      "Read values from left to right. Store indices so that a future value can write an answer to the correct position. The pending values run from largest to smallest, allowing ties, from bottom to top.",
+      "While the new value is strictly larger than the top value, pop that index and set its answer. It has waited through every intervening value, so this is the first larger one. When the top is at least as large, everything below it is also too large.",
+      "Push the current index. Unanswered positions receive NONE. A single arrival may pop many entries, but each index enters once and leaves at most once. Total work is O(n) and space is O(n)."
+    ],
+    "trace": "For 5, 2, 2, 4, both copies of 2 wait in the stack. The 4 answers both, then stops at 5. Neither 5 nor 4 has a larger value to its right.",
+    "pitfall": "Popping equal values would answer a strictly-larger query with an equal value. Decide whether equal qualifies before choosing < or ≤.",
+    "question": "For values 2, 4, 8, which value answers the first position?",
+    "answers": [
+      "4",
+      "8",
+      "NONE"
+    ],
+    "reason": "The first qualifying arrival is 4. That position is already resolved before 8 arrives.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n; cin >> n;\n    vector<int> a(n), next(n, -1);\n    stack<int> pending;\n    for (int i = 0; i < n; ++i) {\n        cin >> a[i];\n        while (!pending.empty() && a[pending.top()] < a[i]) {\n            next[pending.top()] = i;\n            pending.pop();\n        }\n        pending.push(i);\n    }\n    for (int i = 0; i < n; ++i) {\n        if (i) cout << ' ';\n        if (next[i] == -1) cout << \"NONE\";\n        else cout << a[next[i]];\n    }\n}\n",
+    "input": "4\n5 2 2 4",
+    "output": "NONE 4 4 NONE",
+    "challenge": "Return the waiting distance instead of the larger value. Use zero for an unanswered position. The sample becomes 0 2 1 0."
+  },
+  {
+    "key": "mono-deque",
+    "before": "8-4",
+    "sec": null,
+    "page": null,
+    "title": "Why a window needs both ends",
+    "tasks": [
+      "sliding-window-maximum",
+      "3221"
+    ],
+    "url": "https://cp-algorithms.com/data_structures/stack_queue_modification.html",
+    "resource": "Minimum queue · CP-Algorithms",
+    "video": "DfljaUwZsOk",
+    "videoTitle": "Sliding window maximum with a monotonic queue",
+    "why": "A window forgets old values as it slides. A deque lets you remove expired candidates from the front and weak candidates from the back, while still reading the current maximum in constant time.",
+    "steps": [
+      "For a window of length k ending at index i, the leftmost allowed index is i − k + 1. Keep candidate indices in increasing order. Remove any smaller index from the front.",
+      "A new value that equals or exceeds the back value will last at least as long in every future window. Remove those weaker back entries, then append the new index. Candidate values now decrease from front to back.",
+      "Once i reaches k − 1, the front holds the maximum. This demo prints its zero-based position, choosing the latest occurrence on ties. Each index enters and leaves at most once, giving O(n) time and O(k) memory for the deque."
+    ],
+    "trace": "With k = 3 and values 8, 3, 5, 4, the 5 discards 3. The first window keeps candidate indices 0 and 2. When index 3 arrives, index 0 expires, leaving index 2 as the new maximum.",
+    "pitfall": "An ordinary stack cannot remove the oldest candidate directly. Storing indices instead of just values also tells you exactly when a candidate expires.",
+    "question": "With k = 3 and right endpoint i = 5, which indices belong to the window?",
+    "answers": [
+      "3, 4, 5",
+      "2, 3, 4",
+      "2, 3, 4, 5"
+    ],
+    "reason": "A three-element interval ending at 5 begins at 5 − 3 + 1 = 3.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n, k; cin >> n >> k; // 1 <= k <= n\n    vector<int> a(n);\n    deque<int> q;\n    for (int i = 0; i < n; ++i) {\n        cin >> a[i];\n        while (!q.empty() && q.front() <= i-k)\n            q.pop_front();\n        while (!q.empty() && a[q.back()] <= a[i])\n            q.pop_back();\n        q.push_back(i);\n        if (i >= k-1) {\n            if (i >= k) cout << ' ';\n            cout << q.front();\n        }\n    }\n}\n",
+    "input": "4 3\n8 3 5 4",
+    "output": "0 2",
+    "challenge": "For 5 5 2 with k = 2, observe the chosen index on the tie. Keep the earlier maximum by changing the back comparison. Then print the values instead."
+  },
+  {
+    "key": "build-graph",
+    "before": "11-2",
+    "sec": null,
+    "page": null,
+    "title": "Turning edge input into neighbor lists",
+    "tasks": [
+      "find-center-of-star-graph"
+    ],
+    "url": "https://www.programiz.com/dsa/graph-adjacency-list",
+    "resource": "Adjacency lists · Programiz",
+    "video": "3oI-34aPMWM",
+    "videoTitle": "Graph representation in C++",
+    "why": "A problem often gives pairs of vertex labels, but your code wants to ask which moves are possible from a particular vertex. Build one list per label and inspect the lists before you try a traversal.",
+    "steps": [
+      "Read n vertices and m pairs. With labels 1 through n, allocate n + 1 initially empty vectors and leave position 0 unused. Unlike a rectangular grid, each inner vector may have a different length.",
+      "For each two-way road u–v, append v to g[u] and u to g[v]. For a one-way route u→v, only the first append is needed. Each append adds one possible next move.",
+      "Print each vertex, the number of its neighbors and those neighbor labels in input order. The sum of all list lengths is 2m here. Building and reading every list takes O(n + m) time."
+    ],
+    "trace": "After 1–3, the lists at 1 and 3 each have one entry. Adding 2–3 extends the list at 3 to [1,2]. Vertex 4 has an empty vector, so its output is just 4 0.",
+    "pitfall": "Allocating n lists when the labels run from 1 to n makes g[n] invalid. Allocating m lists can also fail on graphs with few edges.",
+    "question": "An input has 6 vertices and 2 two-way roads. How many outer vectors are needed if label 0 is unused?",
+    "answers": [
+      "7",
+      "2",
+      "4"
+    ],
+    "reason": "Allocate one list for each of the six labels plus the unused list at index 0, regardless of how many roads there are.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n, m; cin >> n >> m;\n    vector<vector<int>> g(n+1);\n    while (m--) {\n        int u,v; cin >> u >> v;\n        g[u].push_back(v);\n        g[v].push_back(u);\n    }\n    for (int u = 1; u <= n; ++u) {\n        cout << u << ' ' << g[u].size();\n        for (int v : g[u]) cout << ' ' << v;\n        cout << '\\n';\n    }\n}\n",
+    "input": "4 2\n1 3\n2 3",
+    "output": "1 1 3\n2 1 3\n3 2 1 2\n4 0",
+    "challenge": "Treat both input pairs as one-way roads. Predict which lists are empty. Then restore both directions and find the vertex with the most neighbors."
+  },
+  {
+    "key": "grid-bfs",
+    "before": "12-3",
+    "sec": null,
+    "page": null,
+    "title": "BFS on a rectangular grid",
+    "tasks": [
+      "1193",
+      "rotting-oranges"
+    ],
+    "url": "https://usaco.guide/silver/flood-fill",
+    "resource": "Flood fill · USACO Guide",
+    "video": "KiCBXu4P-2Y",
+    "videoTitle": "Breadth-first search on a grid",
+    "why": "Each open square in a maze is a vertex. When one move costs one step, BFS can find the shortest route without first storing every edge.",
+    "steps": [
+      "Read a rectangular grid of dots and walls marked #. The start is (0,0) and the goal is the bottom-right cell. Fill a distance grid with −1. Set the start distance to zero and enqueue it only if open.",
+      "Pop a row-column pair. Use four direction offsets to generate its neighbors. Reject out-of-bounds coordinates before reading a cell. Then skip walls and any square whose distance is already known.",
+      "For each new square, record the current distance plus one and enqueue it. Reading the goal’s distance now gives the shortest number of moves, or −1 if unreachable. Each cell is enqueued at most once, giving O(rows × cols) time and space."
+    ],
+    "trace": "In the sample, the wall below the start forces two moves to the right. From (0,2), move down twice and right twice. That is six moves. No path can use fewer than two down and four right moves.",
+    "pitfall": "Distance zero is a real answer, especially on a 1 by 1 open grid. Use a different value for an unseen square. Mark it when enqueuing so that two paths cannot enqueue it twice.",
+    "question": "Why can the BFS generate neighbors directly from coordinates?",
+    "answers": [
+      "Each legal move is one of four known offsets",
+      "All cells have exactly four neighbors",
+      "The shortest path always avoids moving left"
+    ],
+    "reason": "Only in-bounds open cells reached by a legal offset are neighbors. The grid itself is enough to derive those edges.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int rows, cols; cin >> rows >> cols;\n    vector<string> grid(rows);\n    for (auto &row : grid) cin >> row;\n    vector<vector<int>> dist(rows, vector<int>(cols,-1));\n    queue<pair<int,int>> q;\n    if (grid[0][0] == '.') {\n        dist[0][0] = 0;\n        q.push({0,0});\n    }\n    int dr[] = {-1,1,0,0}, dc[] = {0,0,-1,1};\n    while (!q.empty()) {\n        auto [r,c] = q.front();\n        q.pop();\n        for (int k = 0; k < 4; ++k) {\n            int nr = r + dr[k], nc = c + dc[k];\n            if (nr < 0 || nr >= rows || nc < 0 || nc >= cols)\n                continue;\n            if (grid[nr][nc] == '#' || dist[nr][nc] != -1)\n                continue;\n            dist[nr][nc] = dist[r][c] + 1;\n            q.push({nr,nc});\n        }\n    }\n    cout << dist[rows-1][cols-1];\n}\n",
+    "input": "3 5\n...#.\n##.#.\n.....",
+    "output": "6",
+    "challenge": "Block (1,2) and check that the answer is −1. Then allow multiple starting cells by enqueuing all of them at distance zero before the first pop."
+  },
+  {
+    "key": "parent-cycle",
+    "before": "12-3",
+    "sec": null,
+    "page": null,
+    "title": "Visited vertices, parents and cycles",
+    "tasks": [
+      "1669",
+      "redundant-connection"
+    ],
+    "url": "https://cp-algorithms.com/graph/finding-cycle.html",
+    "resource": "Finding a cycle · CP-Algorithms",
+    "video": "BPlrALf1LDU",
+    "videoTitle": "Detect a cycle in an undirected graph with BFS",
+    "why": "Every two-way road appears in both adjacency lists. Seeing a visited neighbor can mean that a cycle exists, or simply that you are looking back at the road you just used.",
+    "steps": [
+      "Assume a simple undirected graph, with no parallel edges or self-loops. Give each unvisited vertex parent −1. For every new BFS start, set the root’s parent to 0, outside the valid labels.",
+      "When u first discovers v, set parent[v] = u and enqueue v. These discovery edges make a tree in each component. Ignore the edge from u back to parent[u].",
+      "Any other already discovered neighbor gives an extra edge between vertices connected by a tree path. The extra edge closes a cycle. Restart from every unvisited vertex so you also check disconnected components in O(n + m) time."
+    ],
+    "trace": "Starting at 1 in the triangle 1–2–3–1, BFS assigns parent 1 to both 2 and 3. At vertex 2 the edge back to 1 is expected. The edge to 3 joins a visited vertex that is not the parent, completing a cycle.",
+    "pitfall": "Parallel roads require distinct edge IDs so you can ignore only the actual incoming edge. In a directed graph, this parent test is insufficient. Use the active DFS path or a topological check.",
+    "question": "When a newly reached vertex 4 sees its parent 2, which action is correct in this simple graph?",
+    "answers": [
+      "Ignore that reverse edge",
+      "Declare a cycle immediately",
+      "Add 2 to the queue again"
+    ],
+    "reason": "The move from 2 to 4 used this same road. Traversing it back does not create a simple cycle.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n, m; cin >> n >> m;\n    vector<vector<int>> g(n+1);\n    while (m--) {\n        int u,v; cin >> u >> v;\n        g[u].push_back(v);\n        g[v].push_back(u);\n    }\n    vector<int> parent(n+1,-1);\n    queue<int> q;\n    for (int s = 1; s <= n; ++s) {\n        if (parent[s] != -1) continue;\n        parent[s] = 0;\n        q.push(s);\n        while (!q.empty()) {\n            int u = q.front(); q.pop();\n            for (int v : g[u]) {\n                if (v == parent[u]) continue;\n                if (parent[v] != -1) {\n                    cout << \"CYCLE\";\n                    return 0;\n                }\n                parent[v] = u;\n                q.push(v);\n            }\n        }\n    }\n    cout << \"ACYCLIC\";\n}\n",
+    "input": "5 4\n1 2\n3 4\n4 5\n3 5",
+    "output": "CYCLE",
+    "challenge": "Remove the final road and reduce m by one. Then print the first non-parent edge that reveals a cycle when you put that road back."
+  },
+  {
+    "key": "relax",
+    "before": "13-1",
+    "sec": null,
+    "page": null,
+    "title": "Relaxing a weighted edge",
+    "tasks": [
+      "network-delay-time",
+      "1671"
+    ],
+    "url": "https://cp-algorithms.com/graph/bellman_ford.html",
+    "resource": "Edge relaxation in Bellman–Ford · CP-Algorithms",
+    "video": "o0qOExC-bhs",
+    "videoTitle": "Shortest paths and edge relaxation",
+    "why": "When roads have different costs, the route using the fewest edges can be expensive. Relaxation is the small update that improves a route whenever you discover a cheaper way to its endpoint.",
+    "steps": [
+      "Let d[v] be the smallest cost found so far from vertex 1 to v. Initially only d[1] is zero. A large sentinel called INF means no route has yet been found. Use long long and a sentinel safely above any possible path cost.",
+      "For each directed edge u→v of weight w, first check that d[u] is known. Reaching u and taking this edge gives a candidate cost d[u] + w. If it is smaller than d[v], replace d[v] and save u as the predecessor.",
+      "This demo scans the edge list once and prints the current estimate for the last vertex. A single scan can miss improvements if edges arrive in an unlucky order. Shortest-path algorithms decide which edges to revisit and when to stop."
+    ],
+    "trace": "Start with 1→3 costing 11. The recorded cost to 3 becomes 11. Then 1→2 sets the cost of 2 to 4. Finally 2→3 costing 3 gives a candidate 4 + 3 = 7. Replace 11 with 7 and set the predecessor of 3 to 2.",
+    "pitfall": "Testing whether a vertex has already been seen, as in ordinary BFS, can freeze an expensive first route. Compare total costs on each relaxation.",
+    "question": "The current d[v] is 8, d[u] is 6 and edge u→v costs 4. What should d[v] become?",
+    "answers": [
+      "8",
+      "10",
+      "4"
+    ],
+    "reason": "The candidate 6 + 4 = 10 is more expensive than the route already recorded. Keep 8.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n, m; cin >> n >> m;\n    const long long INF = 1LL << 60;\n    vector<long long> d(n+1, INF);\n    vector<int> parent(n+1,-1);\n    d[1] = 0;\n    while (m--) {\n        int u, v, w; cin >> u >> v >> w;\n        if (d[u] != INF && d[u] + w < d[v]) {\n            d[v] = d[u] + w;\n            parent[v] = u;\n        }\n    }\n    if (d[n] == INF) cout << \"unknown\";\n    else cout << d[n] << ' ' << parent[n];\n}\n",
+    "input": "3 3\n1 3 11\n1 2 4\n2 3 3",
+    "output": "7 2",
+    "challenge": "Move edge 2→3 to the beginning of the input. The result is now 11 1. Save all edges in a vector and scan twice to recover the cheaper route."
+  },
+  {
+    "key": "root-tree",
+    "before": "14-1",
+    "sec": null,
+    "page": null,
+    "title": "Choosing a root and assigning parents",
+    "tasks": [
+      "1674",
+      "1131"
+    ],
+    "url": "https://usaco.guide/silver/intro-tree",
+    "resource": "Tree algorithms · USACO Guide",
+    "video": "2FFq2_je7Lg",
+    "videoTitle": "Rooting a tree",
+    "why": "An undirected tree has no preferred direction. Choosing a root lets you speak about ancestors and depth while keeping every original edge unchanged.",
+    "steps": [
+      "Pick a starting vertex r. Set its depth to 0 and its parent to the unused label 0. Put r into a queue. In a tree there is exactly one simple path from the root to every other vertex.",
+      "When the queue yields u, every neighbor except its parent is a child. Give that child parent u and depth one more than u. A second route to the same child would contradict the tree property.",
+      "Print vertex, parent and depth in label order. Repeating with a different root changes these labels and depths, while every pairwise distance stays the same. The traversal uses O(n) time and space."
+    ],
+    "trace": "Root the edges 1–2, 2–3, 2–4 at 3. Vertex 2 is one step below 3. Vertices 1 and 4 are children of 2 at depth 2. With 2 as root, all three other vertices would instead be at depth 1.",
+    "pitfall": "This parent-only traversal assumes a connected tree. On an arbitrary graph, also mark visited vertices or you may revisit a cycle indefinitely.",
+    "question": "If vertex 5 is at depth 4, what is the depth of its parent?",
+    "answers": [
+      "3",
+      "4",
+      "5"
+    ],
+    "reason": "A parent is one edge closer to the root. The root itself has no actual parent.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n, root; cin >> n >> root;\n    vector<vector<int>> g(n+1);\n    for (int i = 1; i < n; ++i) {\n        int u,v; cin >> u >> v;\n        g[u].push_back(v);\n        g[v].push_back(u);\n    }\n    vector<int> parent(n+1), depth(n+1);\n    queue<int> q;\n    q.push(root);\n    while (!q.empty()) {\n        int u = q.front(); q.pop();\n        for (int v : g[u]) {\n            if (v == parent[u]) continue;\n            parent[v] = u;\n            depth[v] = depth[u] + 1;\n            q.push(v);\n        }\n    }\n    for (int i = 1; i <= n; ++i)\n        cout << i << ' ' << parent[i] << ' ' << depth[i] << '\\n';\n}\n",
+    "input": "4 3\n1 2\n2 3\n2 4",
+    "output": "1 2 2\n2 3 1\n3 0 0\n4 2 2",
+    "challenge": "Choose a target and print its path back to the root using parent links. Repeat with root 2 and compare the paths for vertex 1."
+  },
+  {
+    "key": "dsu-basics",
+    "before": "15-1",
+    "sec": null,
+    "page": null,
+    "title": "Disjoint sets and component labels",
+    "tasks": [
+      "number-of-provinces",
+      "1676"
+    ],
+    "url": "https://cp-algorithms.com/data_structures/disjoint_set_union.html",
+    "resource": "Disjoint set union · CP-Algorithms",
+    "video": "ibjEGG7ylHk",
+    "videoTitle": "Union-find introduction",
+    "why": "Suppose roads are added one by one. Before building each road, ask whether it joins two different groups. A disjoint-set data structure supports exactly this type of question.",
+    "steps": [
+      "Every town starts in its own group. Give it a label equal to its town number. The labels represent a partition, meaning every town belongs to exactly one group. Comparing labels answers a connectivity query in O(1).",
+      "If two endpoint labels are equal, the endpoints already have a route between them. Otherwise perform a union. In this beginner implementation, scan every town and replace the second group’s label with the first group’s label.",
+      "Each successful merge decreases the group count by one. Relabeling takes O(n) per merge. This direct model makes the rule clear before the faster parent-pointer version used in Kruskal’s algorithm."
+    ],
+    "trace": "With four towns, joining 1–2 gives labels [1,1,3,4]. Joining 3–4 gives [1,1,3,3]. Joining 2–4 must change both entries with label 3. The final 1–3 road is redundant.",
+    "pitfall": "Save the old label in a variable before the scan. Reading label[v] repeatedly can fail once v itself is relabeled halfway through the loop.",
+    "question": "If 2 and 4 have the same group label, what happens to the number of groups when you add 2–4?",
+    "answers": [
+      "It stays the same",
+      "It decreases by one",
+      "It increases by one"
+    ],
+    "reason": "The endpoints already belong to the same connected component. Adding a road inside that group does not merge any components.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n, m; cin >> n >> m;\n    vector<int> label(n+1);\n    for (int i = 1; i <= n; ++i) label[i] = i;\n    int groups = n;\n    while (m--) {\n        int u,v; cin >> u >> v;\n        int a = label[u], b = label[v];\n        if (a != b) {\n            for (int i = 1; i <= n; ++i)\n                if (label[i] == b) label[i] = a;\n            --groups;\n        }\n        cout << groups << '\\n';\n    }\n}\n",
+    "input": "4 4\n1 2\n3 4\n2 4\n1 3",
+    "output": "3\n2\n1\n1",
+    "challenge": "Print only roads that merge two groups. For the sample, three roads remain. Predict how many survive on any connected graph with n towns."
+  },
+  {
+    "key": "residual",
+    "before": "20-1",
+    "sec": null,
+    "page": null,
+    "title": "Residual capacity and reversing a choice",
+    "tasks": [
+      "1694",
+      "1695"
+    ],
+    "url": "https://cp-algorithms.com/graph/edmonds_karp.html",
+    "resource": "Residual networks and maximum flow · CP-Algorithms",
+    "video": "_UcOALraATY",
+    "videoTitle": "Ford–Fulkerson and the residual graph",
+    "why": "A flow algorithm can change its mind about which route carries traffic. Residual edges describe how much more you can send forward and how much of an earlier decision you can cancel.",
+    "steps": [
+      "Start with a single directed pipe u→v of capacity c and no reverse pipe. If it carries f units, you may still send c − f additional units forward. That is the forward residual capacity.",
+      "You may also cancel up to f units already assigned to the pipe. Represent this option by a residual edge v→u of capacity f. This edge changes a previous allocation. It does not add a new physical pipe.",
+      "The demo accepts signed changes to one pipe. A positive change sends more and a negative change cancels flow. Reject changes that leave the range 0 through c. In a full network, applying the same amount along an entire source-to-sink residual path preserves flow balance at internal vertices."
+    ],
+    "trace": "Capacity 5 starts with residual capacities (5,0). Send 4 and they become (1,4). Cancel 2 and they become (3,2). Sending another 4 is now impossible because only 3 forward units remain.",
+    "pitfall": "Subtracting forward capacity without increasing the reverse capacity prevents later paths from rerouting an earlier choice. The two residual capacities in this single-pipe model always sum to the original capacity.",
+    "question": "A single pipe of capacity 9 carries 6 units. How much can be canceled?",
+    "answers": [
+      "6",
+      "3",
+      "9"
+    ],
+    "reason": "Only flow already sent can be canceled. The remaining 3 units are additional forward capacity.",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int capacity, q; cin >> capacity >> q;\n    int flow = 0;\n    while (q--) {\n        int delta; cin >> delta;\n        if (delta > capacity - flow || delta < -flow) {\n            cout << \"rejected\" << '\\n';\n            continue;\n        }\n        flow += delta;\n        cout << capacity - flow << ' ' << flow << '\\n';\n    }\n}\n",
+    "input": "5 3\n4 -2 4",
+    "output": "1 4\n3 2\nrejected",
+    "challenge": "Start again with capacity 5. Send 5, cancel 5 and try to cancel one more. Then model three pipes in series and calculate the largest common amount they can still send."
+  }
+]

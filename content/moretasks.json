@@ -1,0 +1,88 @@
+{
+  "1715": {
+    "name": "Creating Strings II",
+    "input": "banana",
+    "output": "60",
+    "prompt": "Read a lowercase string of length 1 to 10⁶. Print the number of distinct strings obtainable by rearranging all its letters, modulo 1,000,000,007.",
+    "site": "CSES",
+    "url": "https://cses.fi/problemset/task/1715/"
+  },
+  "2192": {
+    "name": "Point in Polygon",
+    "input": "4 3\n0 0\n6 0\n6 4\n0 4\n2 1\n6 3\n8 2",
+    "output": "INSIDE\nBOUNDARY\nOUTSIDE",
+    "prompt": "Read n and m, then n integer vertices in boundary order of a simple polygon followed by m query points. Both n and m are at most 1000, with coordinate magnitudes up to 10⁹. Print INSIDE, BOUNDARY or OUTSIDE for each query on its own line.",
+    "site": "CSES",
+    "url": "https://cses.fi/problemset/task/2192/"
+  },
+  "count-primes": {
+    "name": "Count Primes",
+    "input": "20",
+    "output": "8",
+    "prompt": "Read a nonnegative integer n. Print how many prime numbers are strictly less than n. Use 0 ≤ n ≤ 5,000,000."
+  },
+  "find-the-minimum-number-of-fibonacci-numbers-whose-sum-is-k": {
+    "name": "Find the Minimum Number of Fibonacci Numbers Whose Sum Is K",
+    "input": "19",
+    "output": "3",
+    "prompt": "Read one positive integer k ≤ 10⁹. Starting with 1 and 1, each Fibonacci number is the sum of the previous two. Print the minimum number of Fibonacci terms that add to k. Reusing a term is allowed."
+  },
+  "count-square-sum-triples": {
+    "name": "Count Square Sum Triples",
+    "input": "10",
+    "output": "4",
+    "prompt": "Read an integer n from 1 to 250. Print the number of ordered triples of positive integers a, b, c ≤ n satisfying a² + b² = c². Count swapped legs separately."
+  },
+  "valid-boomerang": {
+    "name": "Valid Boomerang",
+    "input": "1 1\n2 3\n3 2",
+    "output": "true",
+    "prompt": "Read three lines, each containing two integers x and y between 0 and 100. Print true if the points are distinct and do not lie on one straight line. Otherwise print false."
+  },
+  "repeated-substring-pattern": {
+    "name": "Repeated Substring Pattern",
+    "input": "ababab",
+    "output": "true",
+    "prompt": "Read a nonempty lowercase word of length at most 10,000. Print true if copies of one shorter nonempty string form the entire word without a partial copy. Otherwise print false."
+  },
+  "1295/D": {
+    "name": "Same GCDs",
+    "input": "2\n3 12\n2 7",
+    "output": "2\n6",
+    "prompt": "Read t test cases, each containing a and m where 1 ≤ a < m ≤ 10¹⁰. For each case print how many integers x in [0,m) satisfy gcd(a+x,m) = gcd(a,m).",
+    "site": "Codeforces",
+    "url": "https://codeforces.com/problemset/problem/1295/D"
+  },
+  "801/D": {
+    "name": "Volatile Kite",
+    "input": "4\n0 0\n0 3\n4 3\n4 0",
+    "output": "1.2000000000",
+    "prompt": "Read n and then n integer coordinate pairs describing a strictly convex polygon in clockwise order, with 4 ≤ n ≤ 1000. Find the limiting radius D such that moving every vertex independently by at most D always preserves a convex polygon without self-intersection. Print D with absolute or relative error at most 10⁻⁶.",
+    "site": "Codeforces",
+    "url": "https://codeforces.com/problemset/problem/801/D"
+  },
+  "476/B": {
+    "name": "Dreamoon and WiFi",
+    "input": "++-\n+??",
+    "output": "0.500000000000",
+    "prompt": "Read two strings of equal length up to 10. The first describes the intended walk using + for one step right and - for one step left. The second may also contain ?, each independently replaced by either step with equal probability. Print the probability that both walks end at the same coordinate, to 12 decimal places.",
+    "site": "Codeforces",
+    "url": "https://codeforces.com/problemset/problem/476/B"
+  },
+  "917/D": {
+    "name": "Stranger Trees",
+    "input": "3\n1 2\n2 3",
+    "output": "0 2 1",
+    "prompt": "Read 2 ≤ n ≤ 100 followed by n−1 undirected edges of a labeled tree on vertices 1 through n. For each k from 0 through n−1, count all labeled trees on these same vertices sharing exactly k edges with the input. Print the n counts modulo 1,000,000,007, separated by spaces.",
+    "site": "Codeforces",
+    "url": "https://codeforces.com/problemset/problem/917/D"
+  },
+  "hr-misere-nim": {
+    "name": "Misère Nim",
+    "input": "2\n3\n1 1 1\n2\n1 2",
+    "output": "Second\nFirst",
+    "prompt": "Read the number of games. For each game read a positive pile count n and n positive pile sizes. Players alternate removing any positive number of stones from one pile. Whoever takes the final stone loses. Print First or Second for each game assuming optimal play.",
+    "site": "HackerRank",
+    "url": "https://www.hackerrank.com/challenges/misere-nim-1/problem"
+  }
+}

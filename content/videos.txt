@@ -1,0 +1,81 @@
+2-4 AHZpyENo7k4 Kadane’s algorithm for maximum subarray sum
+3-1 HGk_ypEuS24 Bubble, selection and insertion sort
+4-2 7mx2BasNK0w C++ set, unordered_set and multiset
+5-2 AsxVqSKPo40 Generating permutations with backtracking
+5-5 NCr27WYjCH4 Meet in the middle
+6-2 U8QPW7-SqyM Choosing compatible activities
+6-5 co4_ahEDCho Huffman coding
+7-1 myPeWb3Y68A Minimum coins with unlimited supplies
+7-2 HgyouUi11zk Counting coin combinations
+7-4 sdE0A2Oxofw Unique paths in a grid
+7-5 GqOmJHQZivw 0/1 knapsack from recursion to a single array
+7-6 fJaKO8FbDdo Edit distance from recursion to tabulation
+7-7 byM079e5gmU Counting tilings visually with bitmask DP
+9-3 0jWeUdxrGm4 Sparse tables for range minimum queries
+9-4 BHPez138yX8 Constructing a Fenwick tree
+9-6 8JAO8dKSbj4 Coordinate compression with a Fenwick tree
+9-7 R-PBfqsRGP0 Range updates with a difference array
+10-7 3GC-4uIjKl0 Elevator rides with subset DP
+12-1 Qzf1a--rhp8 Depth-first search in C++ and Java
+12-3 nbgaEu-pvkU Two-coloring a graph using BFS
+13-1 0vVofAhAYjc Bellman–Ford
+13-2 V6H1qAeB-l4 Dijkstra’s algorithm with a priority queue
+13-3 YbY8cVwWAvw Floyd–Warshall
+14-4 gm8DUJJhmY4 Preorder, inorder and postorder
+15-1 5XkK88VEILk Kruskal’s algorithm step by step
+15-3 HnD676J56ak Prim’s algorithm
+16-1 5lZ0iJMrUMk Topological sorting with DFS
+16-4 354J83hX7RI Cycle detection in a linked list
+17-1 5wFyZJ8yH9Q Kosaraju’s algorithm
+17-2 AKR07KlzNUg Solving Giant Pizza with 2-SAT
+18-2 _3VlhJedJvo Flattening a tree for subtree queries
+18-3 k5tS37rLCBs Lowest common ancestors with binary lifting
+18-4 lfsBEHJKWxY Small-to-large merging
+19-1 8MpoO2zA2l4 Eulerian paths and Hierholzer’s algorithm
+19-2 ffM9ujew5sE Hamiltonian flights with bitmask DP
+24-4 tYaW-1kzTZI Introduction to Markov chains
+24-5 GsEBQM6Tkuo Randomized quickselect
+26-1 iujTgU6_X3o String prefixes and suffixes
+26-3 BfUejqd07yo Rolling hashes for string search
+26-4 pcL05iQHRsk Matching patterns with the Z-algorithm
+27-2 nLmhmB6NzcM Review the 0/1 knapsack recurrence
+28-1 ft6BOlOtsrI Lazy propagation in C++
+28-2 dB3xO7PYaHw Persistent segment trees
+28-3 0CunYZMacow Introduction to merge sort trees
+28-4 kKlZ9B3cS14 Two-dimensional segment trees
+29-1 81jxfxLg9tg Introduction to complex numbers
+29-3 iKIpraBC-Nw The shoelace formula
+29-4 p3HbBlcXDTE Euclidean and Manhattan distance
+30-1 nNtiZM-j3Pk Sweep lines and segment intersections
+30-2 0W_m46Q4qMc Closest pair by divide and conquer
+1-2 lHJcLLsre70 C++ basics for competitive programming
+1-7 zeutb1bOyGs C++ aliases with typedef
+2-3 M0tgJaQAo60 Inferring time complexity from constraints
+4-4 4EDbe3lhHOM Iterators in the C++ standard library
+4-7 2HNAKo3jmr4 Counting distinct numbers
+6-3 ZmIYUbJKc5Y Tasks and deadlines
+6-4 hbbdNRvKNPA Choosing the best length for every stick
+10-3 gUxpKm0btH0 Subset generation using bitmasks
+10-5 n1Ob-qbxVEU Counting beautiful subgrids
+10-6 nZkXnZrqPdc Assignment using bitmask DP
+14-2 rKbD0KxHEwE Tree diameter using DP and two DFS passes
+14-3 DZA4mYWpPno Tree distances from each vertex
+16-2 BrLekXK2hxg Longest path in a DAG
+16-3 LyGsHsBanAA Binary lifting in functional graphs
+19-3 VZvU1_oPjg0 De Bruijn sequences
+19-4 AxsOaPKd8SY Knight’s tours with Warnsdorff’s rule
+20-2 NKs_uMZCVf0 Edge-disjoint paths using maximum flow
+20-3 DVq5Vju9Cd0 Maximum matching in a bipartite graph
+20-4 DVq5Vju9Cd0 Review bipartite matching for path covers
+21-1 j8Y1fDgFnsI Prime checks and prime factorization
+22-1 9uqSr-ct14k Combinations, binomial coefficients and lattice paths
+22-2 6Z_eengdMVE Catalan numbers
+22-3 YlKDp03Kg68 The inclusion–exclusion principle
+22-4 D0d9bYZ_qDY Counting symmetries with Burnside’s lemma
+22-5 qBkDP_chQZ4 Prüfer codes and Cayley’s formula
+23-1 tnjBY4Yq6mY Matrix multiplication as composition
+23-3 vVxiaGXloZs Counting walks using matrix powers
+24-1 uzkc-qNVoOk Basic probability and events
+24-2 pIfpHdGVwLU Conditional probability and independence
+25-3 ymoSFrDmkMY Sprague–Grundy theorem
+29-2 Mo2FT0M4BnA Two-dimensional geometry

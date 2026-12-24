@@ -1,0 +1,566 @@
+[
+  {
+    "key": "sieve",
+    "before": "21-2",
+    "sec": "21.1",
+    "page": 200,
+    "title": "Sieve of Eratosthenes",
+    "video": "g5Fuxn_AvSk",
+    "videoTitle": "take U forward · Sieve of Eratosthenes",
+    "tasks": [
+      "count-primes"
+    ],
+    "url": "https://cp-algorithms.com/algebra/sieve-of-eratosthenes.html",
+    "resource": "CP-Algorithms · Sieve of Eratosthenes",
+    "why": "Checking every number separately repeats the same divisibility tests. A sieve marks whole groups of composite numbers at once.",
+    "steps": [
+      "Make a table indexed from 0 to n. Mark 0 and 1 as nonprime. Every larger entry starts as a prime candidate.",
+      "Visit the remaining candidates p in ascending order. Cross out p², p² + p, p² + 2p, and so on. Every smaller multiple other than p itself has a smaller prime factor, so it is already crossed out.",
+      "Stop marking once p² exceeds n. Every composite up to n has a factor at most √n. Building the table takes O(n log log n) time and O(n) space. Each later primality check takes O(1) time."
+    ],
+    "trace": "Up to 15, cross out 4, 6, 8, 10, 12, 14 for p = 2. For p = 3, cross out 9, 12, 15. The survivors are 2, 3, 5, 7, 11 and 13.",
+    "pitfall": "The demo includes n. Count Primes asks for values strictly below n. Use p ≤ n / p in the loop guard to avoid overflowing p².",
+    "question": "When processing prime 5, which multiple needs the first check?",
+    "answers": [
+      "25",
+      "10",
+      "5"
+    ],
+    "reason": "The multiples 10, 15 and 20 were covered by 2 or 3. The value 5 is prime.",
+    "challenge": "Answer several queries [l,r] by building a prefix sum of the prime flags. Test [1,1] and [2,2].",
+    "input": "15",
+    "output": "6",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n; // 0 <= n <= 5000000\n    vector<bool> prime(n+1, true);\n    prime[0] = false;\n    if (n >= 1) prime[1] = false;\n    for (int p = 2; p <= n/p; ++p) {\n        if (!prime[p]) continue;\n        for (int j = p*p; j <= n; j += p)\n            prime[j] = false;\n    }\n    cout << count(prime.begin(), prime.end(), true);\n}\n"
+  },
+  {
+    "key": "totient",
+    "before": "21-2",
+    "sec": "21.1",
+    "page": 201,
+    "title": "Euler’s totient function",
+    "video": "PziMnYiMfkY",
+    "videoTitle": "IIT Madras · Euler’s totient function",
+    "tasks": [
+      "1295/D"
+    ],
+    "url": "https://cp-algorithms.com/algebra/phi-function.html",
+    "resource": "CP-Algorithms · Euler’s totient function",
+    "why": "How many integers from 1 through n share no prime factor with n? This count is called φ(n), Euler’s totient.",
+    "steps": [
+      "If p divides n, exactly n/p numbers in that range are multiples of p. Remove them by multiplying the count by (p−1)/p.",
+      "For two distinct primes p and q dividing n, their common multiples occur every pq positions. Among numbers surviving the p step, exactly one in q remains divisible by q. Repeat for each distinct prime factor.",
+      "Start the answer at n and subtract answer/p once per distinct prime. Strip every copy of that prime from a separate working value. If a factor greater than 1 remains, process it too. Trial division costs O(√n)."
+    ],
+    "trace": "For 12, first remove the six even numbers. Of the six survivors, remove 3 and 9. The four remaining numbers are 1, 5, 7 and 11.",
+    "pitfall": "A factor occurring twice still excludes the same multiples. Applying the update twice for 2 in 12 gives the wrong count.",
+    "question": "What is φ(8)?",
+    "answers": [
+      "4",
+      "3",
+      "7"
+    ],
+    "reason": "Only 2 divides 8 as a prime factor. The odd numbers 1, 3, 5 and 7 survive.",
+    "challenge": "For n ≤ 100, compare the answer with a loop counting i where gcd(i,n) = 1. Then try the Same GCDs task using φ(m / gcd(a,m)).",
+    "input": "12",
+    "output": "4",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    long long n;\n    cin >> n; // n >= 1\n    long long ans = n;\n    for (long long p = 2; p <= n/p; ++p) {\n        if (n % p != 0) continue;\n        ans -= ans / p;\n        while (n % p == 0) n /= p;\n    }\n    if (n > 1) ans -= ans / n;\n    cout << ans;\n}\n"
+  },
+  {
+    "key": "zeckendorf",
+    "after": "21-4",
+    "sec": "21.4",
+    "page": 206,
+    "title": "Zeckendorf’s theorem",
+    "video": "w3zD7kyJE8U",
+    "videoTitle": "Fraz · Fibonacci sums",
+    "tasks": [
+      "find-the-minimum-number-of-fibonacci-numbers-whose-sum-is-k"
+    ],
+    "url": "https://mathworld.wolfram.com/ZeckendorfsTheorem.html",
+    "resource": "MathWorld · Zeckendorf’s theorem",
+    "why": "Every positive integer has exactly one sum of distinct, nonconsecutive Fibonacci numbers when the list starts with 1, 2. A greedy scan constructs it.",
+    "steps": [
+      "Generate 1, 2, 3, 5, 8 and so on, stopping just beyond the target. Each new value is the sum of the preceding two.",
+      "Take the largest value F that fits. If the previous value is P, the current target must be below F + P, since that is the next Fibonacci number.",
+      "Subtract F. The remainder is smaller than P, so the adjacent term is automatically skipped. Continue downward until the remainder reaches zero. Fibonacci growth gives O(log n) terms."
+    ],
+    "trace": "For 42, take 34 and leave 8. Skip 21 and 13, then take 8. The two chosen terms are separated in the Fibonacci list.",
+    "pitfall": "Starting with 1, 1 introduces two ways to choose the same unit. For this representation, use a single 1.",
+    "question": "Which representation of 12 obeys the rule?",
+    "answers": [
+      "8 + 3 + 1",
+      "5 + 5 + 2",
+      "8 + 2 + 2"
+    ],
+    "reason": "The first sum uses distinct terms at nonadjacent positions. Both alternatives repeat a term.",
+    "challenge": "Print the term count instead of the terms. For targets through 100, compare that count with an unlimited-coin DP using Fibonacci denominations.",
+    "input": "42",
+    "output": "34 8",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    long long k;\n    cin >> k; // 1 <= k <= 1000000000\n    vector<long long> f = {1, 2};\n    while (f.back() < k)\n        f.push_back(f.back() + f[f.size()-2]);\n    bool first = true;\n    for (int i = (int)f.size()-1; i >= 0; --i) {\n        if (f[i] > k) continue;\n        if (!first) cout << \" \";\n        cout << f[i];\n        first = false;\n        k -= f[i];\n    }\n}\n"
+  },
+  {
+    "key": "triples",
+    "after": "21-4",
+    "sec": "21.4",
+    "page": 206,
+    "title": "Generating Pythagorean triples",
+    "video": "n6vL2KiWrD4",
+    "videoTitle": "blackpenredpen · Finding all Pythagorean triples",
+    "tasks": [
+      "count-square-sum-triples"
+    ],
+    "url": "https://mathworld.wolfram.com/PythagoreanTriple.html",
+    "resource": "MathWorld · Pythagorean triples",
+    "why": "Generate integer right triangles a² + b² = c² from two parameters instead of testing every possible triple.",
+    "steps": [
+      "Choose integers u > v > 0. Set a = u² − v², b = 2uv and c = u² + v². Expanding a² + b² gives u⁴ + 2u²v² + v⁴, exactly c².",
+      "Keep u and v coprime and of opposite parity. These conditions generate each primitive triple, whose sides share no common factor above 1, once up to swapping its legs.",
+      "For a hypotenuse limit n, each primitive triple produces floor(n/c) scaled triples. Enumerate only u² + v² ≤ n. There are O(n) candidate pairs, each with an O(log n) gcd test."
+    ],
+    "trace": "For n = 10, u = 2 and v = 1 give (3,4,5). Scaling by 2 gives (6,8,10). No other primitive shape fits, so there are two triangles up to leg order.",
+    "pitfall": "The linked task counts ordered triples. Each right triangle contributes twice, once for either order of its unequal legs.",
+    "question": "Why skip u = 3, v = 1 when generating primitive triples?",
+    "answers": [
+      "Both are odd",
+      "They share a factor above 1",
+      "The resulting equation fails"
+    ],
+    "reason": "The formula gives (8,6,10), which is a scaled copy of (4,3,5).",
+    "challenge": "Print every primitive triple with c ≤ 100. Verify a² + b² = c² for each one.",
+    "input": "10",
+    "output": "2",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n; // 1 <= n <= 1000000\n    long long count = 0;\n    for (int u = 2; u*u < n; ++u) {\n        for (int v = 1; v < u && u*u + v*v <= n; ++v) {\n            if ((u+v) % 2 == 0 || gcd(u,v) != 1) continue;\n            int c = u*u + v*v;\n            count += n/c;\n        }\n    }\n    cout << count;\n}\n"
+  },
+  {
+    "key": "stars-bars",
+    "before": "22-2",
+    "sec": "22.1",
+    "page": 209,
+    "title": "Stars and bars",
+    "video": "a37GzpaIq_Y",
+    "videoTitle": "Mathematical Society of the Philippines · Stars and bars",
+    "tasks": [
+      "1716"
+    ],
+    "url": "https://cp-algorithms.com/combinatorics/stars_and_bars.html",
+    "resource": "CP-Algorithms · Stars and bars",
+    "why": "Count the ways to distribute identical objects among labeled groups. This is also the number of nonnegative integer solutions of x₁ + … + xₖ = n.",
+    "steps": [
+      "Imagine one star for each object. Place k − 1 bars to divide the stars into k groups. Each group’s star count determines its share.",
+      "Adjacent bars create an empty group. A bar at the beginning or end also allows zero. Every distribution has exactly one such arrangement.",
+      "Choose the positions of the k − 1 bars among n + k − 1 symbols. The count is C(n+k−1, k−1). For a positive share in each group, give one to each first, then distribute n − k leftovers."
+    ],
+    "trace": "For three apples and two people, the first person may receive 0, 1, 2 or 3. The second person gets the rest. The formula gives C(4,1) = 4.",
+    "pitfall": "Check what the problem treats as distinct. Labeled apples would give each apple its own choice of recipient and change the answer.",
+    "question": "In how many ways can four identical coins be distributed among three people if each must receive at least one?",
+    "answers": [
+      "3",
+      "15",
+      "4"
+    ],
+    "reason": "Give each person a coin. The final coin has three possible recipients.",
+    "challenge": "Add a minimum share m per person. Return zero if n < k × m, otherwise distribute the remaining objects.",
+    "input": "3 2",
+    "output": "4",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n, k;\n    cin >> n >> k; // n >= 0, k >= 1, n+k <= 55\n    int total = n+k-1;\n    int bars = min(k-1, n);\n    long long ways = 1;\n    for (int i = 1; i <= bars; ++i)\n        ways = ways * (total-i+1) / i;\n    cout << ways;\n}\n"
+  },
+  {
+    "key": "multinomial",
+    "before": "22-2",
+    "sec": "22.1",
+    "page": 210,
+    "title": "Arrangements with repeated letters",
+    "video": "lFOGNsPknVY",
+    "videoTitle": "Khan Academy · Multiple repetitions",
+    "tasks": [
+      "1715",
+      "1622"
+    ],
+    "url": "https://mathworld.wolfram.com/MultinomialCoefficient.html",
+    "resource": "MathWorld · Multinomial coefficient",
+    "why": "Count distinct rearrangements of a word without generating every permutation.",
+    "steps": [
+      "Temporarily label every copy of every letter. There are n! ways to arrange n labeled objects.",
+      "For each letter occurring f times, the f! permutations of those labels become identical when the labels disappear. Divide by f! for every letter.",
+      "Compute n! once and divide by the product of frequency factorials. The small version uses exact integers in O(n) time for a fixed alphabet. For large strings under a prime modulus, use inverse factorials when n is below that prime."
+    ],
+    "trace": "In LEVEL, L and E each appear twice. Each visible word corresponds to 2! × 2! = 4 labelings. There are 120 / 4 = 30 words.",
+    "pitfall": "Dividing by a frequency works accidentally for two copies. Three identical letters require division by 3! = 6.",
+    "question": "How many distinct arrangements does AAAB have?",
+    "answers": [
+      "4",
+      "8",
+      "24"
+    ],
+    "reason": "Choose the position of B in four ways. All remaining positions are forced.",
+    "challenge": "For strings up to eight letters, compare the formula with counting next_permutation calls starting from sorted order. Include the starting word.",
+    "input": "LEVEL",
+    "output": "30",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    string s;\n    cin >> s; // 1 to 20 characters\n    map<char,int> freq;\n    for (char c : s) ++freq[c];\n    vector<long long> fact(s.size()+1, 1);\n    for (int i = 1; i <= (int)s.size(); ++i)\n        fact[i] = fact[i-1] * i;\n    long long ways = fact[s.size()];\n    for (auto [letter,f] : freq) ways /= fact[f];\n    cout << ways;\n}\n"
+  },
+  {
+    "key": "derangements",
+    "before": "22-4",
+    "sec": "22.3",
+    "page": 213,
+    "title": "Derangements",
+    "video": "FoZMHpvaKUc",
+    "videoTitle": "GO Classes · Derangement recurrence",
+    "tasks": [
+      "1717"
+    ],
+    "url": "https://cp-algorithms.com/combinatorics/inclusion-exclusion.html",
+    "resource": "CP-Algorithms · Inclusion–exclusion",
+    "why": "In a gift exchange, each person receives exactly one gift and nobody receives their own. Such a permutation is a derangement.",
+    "steps": [
+      "Let D[n] count valid arrangements. D[0] = 1 because the empty arrangement is valid. D[1] = 0. Choose a recipient j for gift 1 in n − 1 ways.",
+      "If gift j goes to person 1, the pair is settled and D[n−2] arrangements remain. Otherwise remove person 1 from the permutation cycle by redirecting the gift they received to j. This leaves a derangement on n − 1 people. Reinserting 1 before j reverses that operation.",
+      "Combine the disjoint cases to obtain D[n] = (n−1) × (D[n−1] + D[n−2]). The loop needs O(n) time and two previous values. Inclusion–exclusion gives the same count by alternately subtracting and adding sets of fixed points."
+    ],
+    "trace": "D[2] = 1 and D[3] = 2. For four people, the first gift has three recipients. Each allows one mutual exchange case and two longer-cycle cases, giving 9.",
+    "pitfall": "Setting D[0] to zero incorrectly rules out a final mutual exchange between the last two people.",
+    "question": "How many derangements exist for five people?",
+    "answers": [
+      "44",
+      "45",
+      "24"
+    ],
+    "reason": "D[5] = 4 × (9 + 2) = 44.",
+    "challenge": "For small n, enumerate all permutations and reject any with permutation[i] = i. Compare the count with the recurrence.",
+    "input": "4",
+    "output": "9",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n; // n >= 0\n    const long long mod = 1000000007;\n    long long a = 1, b = 0;\n    for (int i = 2; i <= n; ++i) {\n        long long next = (i-1LL) * (a+b) % mod;\n        a = b;\n        b = next;\n    }\n    cout << (n == 0 ? a : b);\n}\n"
+  },
+  {
+    "key": "determinant",
+    "before": "23-2",
+    "sec": "23.1",
+    "page": 219,
+    "title": "Determinants and cofactors",
+    "video": "0L_huhDWBjA",
+    "videoTitle": "Khan Academy · Determinant of a 3 × 3 matrix",
+    "tasks": [
+      "valid-boomerang"
+    ],
+    "url": "https://cp-algorithms.com/linear_algebra/determinant-gauss.html",
+    "resource": "CP-Algorithms · Determinants by elimination",
+    "why": "A determinant is one number attached to a square matrix. For a real matrix it tells you whether the transformation can be reversed. A zero determinant means information was lost.",
+    "steps": [
+      "For two rows [a,b] and [c,d], calculate ad − bc. Geometrically this gives signed area. Parallel rows give zero area.",
+      "For larger matrices expand along the first row. At column j, remove that column and the first row to get a smaller square matrix. Multiply its determinant by the removed entry, alternating signs +, −, +, − across the row.",
+      "Add the signed contributions. Each signed smaller determinant is a cofactor. This direct recursive method grows factorially, so use it for tiny examples. Elimination reduces the cost to O(n³) for larger matrices."
+    ],
+    "trace": "For rows [1,2,0], [3,4,0], [0,0,2], the first two minors have determinants 8 and 6. Expansion gives 1 × 8 − 2 × 6 + 0 = −4. The matrix is invertible.",
+    "pitfall": "The sign belongs to the entry’s position. Skipping an entry equal to zero must still preserve the signs of the columns that follow.",
+    "question": "What is the determinant of rows [2,4] and [3,6]?",
+    "answers": [
+      "0",
+      "12",
+      "24"
+    ],
+    "reason": "Both products are 12, so ad − bc = 0. The rows point in the same direction.",
+    "challenge": "Read three 2D points and form three rows [x,y,1]. Test whether the determinant is nonzero to solve Valid Boomerang.",
+    "input": "3\n1 2 0\n3 4 0\n0 0 2",
+    "output": "-4",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nusing Matrix = vector<vector<long long>>;\nlong long det(const Matrix& a) {\n    int n = a.size();\n    if (n == 0) return 1;\n    if (n == 1) return a[0][0];\n    long long value = 0;\n    for (int j = 0; j < n; ++j) {\n        if (a[0][j] == 0) continue;\n        Matrix minor;\n        for (int i = 1; i < n; ++i) {\n            auto row = a[i];\n            row.erase(row.begin()+j);\n            minor.push_back(row);\n        }\n        int sign = (j % 2 == 0 ? 1 : -1);\n        value += sign * a[0][j] * det(minor);\n    }\n    return value;\n}\n\nint main() {\n    int n;\n    cin >> n; // 1 <= n <= 8, entries from -10 to 10\n    Matrix a(n, vector<long long>(n));\n    for (auto& row : a)\n        for (auto& x : row) cin >> x;\n    cout << det(a);\n}\n"
+  },
+  {
+    "key": "kirchhoff",
+    "after": "23-3",
+    "sec": "23.3",
+    "page": 223,
+    "title": "Counting spanning trees",
+    "video": "ZEOozqMQ5sM",
+    "videoTitle": "Andrews University · Kirchhoff’s theorem",
+    "tasks": [
+      "917/D"
+    ],
+    "url": "https://cp-algorithms.com/graph/kirchhoff-theorem.html",
+    "resource": "CP-Algorithms · Kirchhoff’s theorem",
+    "why": "How many different spanning trees can an undirected graph have? Kirchhoff’s matrix-tree theorem turns that counting problem into one determinant.",
+    "steps": [
+      "Build the graph Laplacian L. Add one to the diagonal of each endpoint for every edge u–v. Subtract one at both off-diagonal positions (u,v) and (v,u).",
+      "Each row sums to zero. The full determinant would therefore be zero. Remove one row and the column with the same index, then take the determinant of what remains.",
+      "Kirchhoff’s theorem says this determinant counts spanning trees. One way to see why is to factor L using an oriented incidence matrix. In the determinant expansion over edge subsets of size n−1, cycles contribute zero, while every tree contributes one."
+    ],
+    "trace": "A triangle has diagonal entries 2 and all other entries −1. Removing the last row and column leaves rows [2,−1] and [−1,2]. Their determinant is 4 − 1 = 3, one tree for each edge you can omit.",
+    "pitfall": "This counts all spanning trees, regardless of weight. A disconnected graph yields zero. The recursive determinant here is for tiny graphs only.",
+    "question": "How many spanning trees does a four-vertex cycle have?",
+    "answers": [
+      "4",
+      "3",
+      "6"
+    ],
+    "reason": "A spanning tree needs three edges. Any one of the four cycle edges can be deleted to leave a path.",
+    "challenge": "Test all complete graphs with 2 through 7 vertices against Cayley’s formula. For the harder Stranger Trees task, try weighting each shared edge by x so a tree sharing k edges contributes xᵏ.",
+    "input": "3 3\n1 2\n2 3\n3 1",
+    "output": "3",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nusing Matrix = vector<vector<long long>>;\nlong long det(const Matrix& a) {\n    int n = a.size();\n    if (n == 0) return 1;\n    if (n == 1) return a[0][0];\n    long long value = 0;\n    for (int j = 0; j < n; ++j) {\n        if (a[0][j] == 0) continue;\n        Matrix minor;\n        for (int i = 1; i < n; ++i) {\n            auto row = a[i];\n            row.erase(row.begin()+j);\n            minor.push_back(row);\n        }\n        int sign = (j % 2 == 0 ? 1 : -1);\n        value += sign * a[0][j] * det(minor);\n    }\n    return value;\n}\n\nint main() {\n    int n, m;\n    cin >> n >> m; // simple graph, 1 <= n <= 8\n    Matrix L(n, vector<long long>(n));\n    while (m--) {\n        int u, v;\n        cin >> u >> v; // vertices numbered 1 to n\n        --u;\n        --v;\n        ++L[u][u];\n        ++L[v][v];\n        --L[u][v];\n        --L[v][u];\n    }\n    L.pop_back();\n    for (auto& row : L) row.pop_back();\n    cout << det(L);\n}\n"
+  },
+  {
+    "key": "binomial-law",
+    "before": "24-4",
+    "sec": "24.3",
+    "page": 229,
+    "title": "Binomial probabilities",
+    "video": "JyVWQZNfE1I",
+    "videoTitle": "NPTEL · Binomial distribution",
+    "tasks": [
+      "476/B"
+    ],
+    "url": "https://www.mathsisfun.com/data/binomial-distribution.html",
+    "resource": "Math Is Fun · Binomial distribution",
+    "why": "Count successes across n independent trials that each succeed with the same probability p.",
+    "steps": [
+      "Choose one exact pattern of k successes and n − k failures. Independence gives that pattern probability pᵏ × (1−p)ⁿ⁻ᵏ.",
+      "There are C(n,k) choices for the successful positions. The patterns cannot occur together, so multiply the probability by C(n,k).",
+      "To compute the distribution without huge factorials, store the probability of each success count. At every trial, count k can come from k after a failure or k−1 after a success. Update downward to retain old values. Tracking up to k successes takes O(nk) time."
+    ],
+    "trace": "For three fair flips, getting exactly two heads has three possible patterns. Each has probability 1/8, giving 3/8 = 0.375.",
+    "pitfall": "Drawing without replacement usually changes p after each draw. The fixed-p formula then no longer applies.",
+    "question": "What is the probability of exactly one success in two independent trials with p = 0.2?",
+    "answers": [
+      "0.32",
+      "0.16",
+      "0.40"
+    ],
+    "reason": "Either trial can succeed. Add 0.2 × 0.8 and 0.8 × 0.2.",
+    "challenge": "Print the probability of at most k successes by summing entries from 0 through k. Then solve Dreamoon and WiFi by counting the unknown steps that must move right.",
+    "input": "3 2 0.5",
+    "output": "0.375000",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n, k;\n    double p;\n    cin >> n >> k >> p; // 0 <= k <= n, 0 <= p <= 1\n    vector<double> prob(k+1);\n    prob[0] = 1;\n    for (int i = 1; i <= n; ++i) {\n        for (int j = min(i,k); j >= 1; --j)\n            prob[j] = prob[j]*(1-p) + prob[j-1]*p;\n        prob[0] *= 1-p;\n    }\n    cout << fixed << setprecision(6) << prob[k];\n}\n"
+  },
+  {
+    "key": "misere",
+    "before": "25-3",
+    "sec": "25.2",
+    "page": 238,
+    "title": "Misère Nim",
+    "video": "D7InGTn-C3E",
+    "videoTitle": "code.thinkerspoint · Misère Nim",
+    "tasks": [
+      "hr-misere-nim",
+      "1730"
+    ],
+    "url": "https://cp-algorithms.com/game_theory/sprague-grundy-nim.html",
+    "resource": "CP-Algorithms · Nim and its variants",
+    "why": "Keep the moves of ordinary Nim, but make whoever takes the last stone lose. Only the final stage needs a new rule.",
+    "steps": [
+      "If every nonempty pile has one stone, each turn removes exactly one pile. An odd number forces the current player to take the last stone. An even number wins.",
+      "With exactly one large pile, reduce it to zero or one so the opponent faces an odd number of one-stone piles. One of those moves always works.",
+      "With at least two large piles, use normal Nim’s XOR rule. A zero-XOR state with large piles cannot have only one large pile. From a nonzero XOR, moving to zero preserves at least two large piles until the opponent leaves the final large pile."
+    ],
+    "trace": "With [1,1,4], reduce 4 to 1. Your opponent faces three singletons and takes the last stone. Clearing all four would leave two singletons and give the opponent a win.",
+    "pitfall": "When using an array that includes empty piles, count only nonempty piles for the final parity test.",
+    "question": "Which move wins from [1,5]?",
+    "answers": [
+      "Remove all 5",
+      "Reduce 5 to 1",
+      "Remove the single stone"
+    ],
+    "reason": "Clearing the large pile forces the opponent to take the last stone.",
+    "challenge": "Print the winning move when exactly one large pile remains. Compare [1,5] and [1,1,5].",
+    "input": "3\n1 1 4",
+    "output": "First",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n, totalXor = 0, ones = 0;\n    bool large = false;\n    cin >> n; // at least one nonempty pile\n    for (int i = 0; i < n; ++i) {\n        int x;\n        cin >> x;\n        totalXor ^= x;\n        if (x == 1) ++ones;\n        if (x > 1) large = true;\n    }\n    bool win = large ? totalXor != 0 : ones % 2 == 0;\n    cout << (win ? \"First\" : \"Second\");\n}\n"
+  },
+  {
+    "key": "z-search",
+    "after": "26-4",
+    "sec": "26.4",
+    "page": 250,
+    "title": "Finding a pattern with Z-values",
+    "video": "Y3QvbgdB3uU",
+    "videoTitle": "NPTEL · The Z-algorithm",
+    "tasks": [
+      "1753"
+    ],
+    "url": "https://cp-algorithms.com/string/z-function.html",
+    "resource": "CP-Algorithms · Z-function",
+    "why": "Turn a prefix comparison into a search for every occurrence of a pattern in a text, including overlaps.",
+    "steps": [
+      "Build one string with the pattern first, then a separator absent from both inputs, then the text. With pattern length m, the first text character has index m + 1 in this string.",
+      "Compute its Z-array. For a position in the text, the Z-value now counts how many consecutive characters match the start of the pattern. The separator ensures the comparison stops at m.",
+      "Record every text position with Z-value m. Subtract m + 1 from the combined index to get the original zero-based text index. The complete search takes O(m+n) time and space."
+    ],
+    "trace": "With pattern aba and text ababa, the combined string is aba#ababa. Z[4] and Z[6] both equal 3. Subtracting 4 recovers matches at positions 0 and 2.",
+    "pitfall": "Checking only the next non-overlapping position would lose matches. After finding aba at index 0, still examine index 2.",
+    "question": "How many times does aa occur in aaaa if overlaps count?",
+    "answers": [
+      "3",
+      "2",
+      "4"
+    ],
+    "reason": "Full matches start at 0, 1 and 2. Only one character remains at index 3.",
+    "challenge": "Print the total count instead of positions. Swap input order to match CSES String Matching, where the text comes first.",
+    "input": "aba\nababa",
+    "output": "0 2",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nvector<int> zValues(const string& s) {\n    int n = s.size();\n    vector<int> z(n);\n    int l = 0, r = 0;\n    for (int i = 1; i < n; ++i) {\n        if (i < r) z[i] = min(r-i, z[i-l]);\n        while (i+z[i] < n && s[z[i]] == s[i+z[i]])\n            ++z[i];\n        if (i+z[i] > r) {\n            l = i;\n            r = i + z[i];\n        }\n    }\n    return z;\n}\n\nint main() {\n    string pattern, text;\n    cin >> pattern >> text; // lowercase, nonempty\n    string joined = pattern + \"#\" + text;\n    vector<int> z = zValues(joined);\n    int m = pattern.size();\n    bool found = false;\n    for (int i = m+1; i < (int)joined.size(); ++i) {\n        if (z[i] != m) continue;\n        if (found) cout << \" \";\n        cout << i-m-1;\n        found = true;\n    }\n    if (!found) cout << -1;\n}\n"
+  },
+  {
+    "key": "periods",
+    "after": "26-4",
+    "sec": "26.4",
+    "page": 250,
+    "title": "Periods and exact repetitions",
+    "video": "WJMkyBj_D_w",
+    "videoTitle": "Hitesh Tripathi · Finding periods with Z-values",
+    "tasks": [
+      "1733",
+      "repeated-substring-pattern"
+    ],
+    "url": "https://cp-algorithms.com/string/z-function.html",
+    "resource": "CP-Algorithms · Z-function",
+    "why": "A period p means that shifting a string by p positions preserves every character where the two copies overlap. An exact repetition adds one extra condition.",
+    "steps": [
+      "For length n, compare the prefix of length n−p with the suffix starting at p. If equal, every character from p onward repeats the character p steps earlier.",
+      "This comparison is already in the Z-array. For each 1 ≤ p < n, test whether Z[p] = n−p. The full length n always qualifies as a period. All periods take O(n) total time.",
+      "For a word formed by two or more complete copies, require p < n and n divisible by p. Otherwise the final repetition may stop partway through."
+    ],
+    "trace": "In ababa, shifting by 2 leaves the overlap aba, so 2 is a period. The periods are 2, 4 and 5. Neither shorter length divides 5, so the word is not an exact repetition.",
+    "pitfall": "Do not read Z[n]. The full-length period has zero overlap and must be handled separately.",
+    "question": "What is the shortest period of abcab under the partial-copy definition?",
+    "answers": [
+      "3",
+      "2",
+      "5"
+    ],
+    "reason": "Repeating abc and stopping after five characters yields abcab. The overlap at shift 3 is ab.",
+    "challenge": "Print true if some proper period divides n. Test abcab and abcabc to compare the two definitions.",
+    "input": "ababa",
+    "output": "2 4 5",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nvector<int> zValues(const string& s) {\n    int n = s.size();\n    vector<int> z(n);\n    int l = 0, r = 0;\n    for (int i = 1; i < n; ++i) {\n        if (i < r) z[i] = min(r-i, z[i-l]);\n        while (i+z[i] < n && s[z[i]] == s[i+z[i]])\n            ++z[i];\n        if (i+z[i] > r) {\n            l = i;\n            r = i + z[i];\n        }\n    }\n    return z;\n}\n\nint main() {\n    string s;\n    cin >> s;\n    int n = s.size();\n    auto z = zValues(s);\n    for (int p = 1; p < n; ++p)\n        if (z[p] == n-p) cout << p << \" \";\n    cout << n;\n}\n"
+  },
+  {
+    "key": "segments",
+    "before": "29-3",
+    "sec": "29.2",
+    "page": 269,
+    "title": "Testing whether segments intersect",
+    "video": "RvLAo_v4yXA",
+    "videoTitle": "GeeksforGeeks practice · Segment intersection",
+    "tasks": [
+      "2190"
+    ],
+    "url": "https://cp-algorithms.com/geometry/check-segments-intersection.html",
+    "resource": "CP-Algorithms · Testing whether segments intersect",
+    "why": "Decide whether two closed segments share a point, including endpoint touches and overlapping collinear pieces.",
+    "steps": [
+      "For segment AB, compute the orientation of C and D with respect to the directed line AB. Do the same for A and B with respect to CD.",
+      "First handle an endpoint lying on the opposite segment. It must be collinear and inside both coordinate bounds. This catches touching and overlapping endpoints, even when a segment is a single point.",
+      "Otherwise, each segment must straddle the other’s supporting line. Require opposite nonzero signs for both pairs of orientations. Four cross products and a fixed number of comparisons suffice, so each query takes O(1) time."
+    ],
+    "trace": "For A=(0,0), B=(4,4), C=(0,4), D=(4,0), the first two cross products are 16 and −16. The other two are −16 and 16. Both pairs straddle, giving a crossing at (2,2).",
+    "pitfall": "Two cross products may each fit in long long while their product overflows. Compare signs directly instead of multiplying them.",
+    "question": "Do the segments from (0,0) to (2,0) and from (3,0) to (5,0) intersect?",
+    "answers": [
+      "No",
+      "Yes, because all four points are collinear",
+      "Only if the endpoints are reversed"
+    ],
+    "reason": "The intervals on the x-axis have a gap between 2 and 3. Collinearity cannot close that gap.",
+    "challenge": "Allow only strict crossings. Remove endpoint-touch handling and test one crossing, one shared endpoint and one collinear overlap.",
+    "input": "0 0 4 4\n0 4 4 0",
+    "output": "YES",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nstruct Point { long long x, y; };\nlong long cross(Point a, Point b, Point p) {\n    return (b.x-a.x)*(p.y-a.y) - (b.y-a.y)*(p.x-a.x);\n}\nbool onSegment(Point a, Point b, Point p) {\n    return cross(a,b,p) == 0 &&\n           min(a.x,b.x) <= p.x && p.x <= max(a.x,b.x) &&\n           min(a.y,b.y) <= p.y && p.y <= max(a.y,b.y);\n}\n\nint main() {\n    Point a,b,c,d;\n    cin >> a.x >> a.y >> b.x >> b.y;\n    cin >> c.x >> c.y >> d.x >> d.y;\n    bool touches = onSegment(a,b,c) || onSegment(a,b,d)\n                || onSegment(c,d,a) || onSegment(c,d,b);\n    auto opposite = [](long long x, long long y) {\n        return (x < 0 && y > 0) || (x > 0 && y < 0);\n    };\n    bool cuts = opposite(cross(a,b,c), cross(a,b,d))\n             && opposite(cross(c,d,a), cross(c,d,b));\n    cout << (touches || cuts ? \"YES\" : \"NO\");\n}\n"
+  },
+  {
+    "key": "line-distance",
+    "before": "29-3",
+    "sec": "29.2",
+    "page": 269,
+    "title": "Distance from a point to a line",
+    "video": "MpsQbMDrbCc",
+    "videoTitle": "Khan Academy · Point-to-line distance",
+    "tasks": [
+      "801/D"
+    ],
+    "url": "https://cp-algorithms.com/geometry/basic-geometry.html",
+    "resource": "CP-Algorithms · Basic geometry",
+    "why": "Find the shortest distance from P to the infinite line through A and B using triangle area. This works for vertical lines too.",
+    "steps": [
+      "Translate A to the origin. The base vector u = B − A points along the line and v = P − A reaches the query point.",
+      "The absolute cross product |uₓvᵧ − uᵧvₓ| gives twice the triangle area. The same quantity equals the base length times the perpendicular height.",
+      "Divide by the base length √(uₓ² + uᵧ²). Use floating-point division. If A and B coincide they define only one point, so handle that case explicitly."
+    ],
+    "trace": "For A=(0,0), B=(3,4) and P=(3,0), the absolute cross product is 12. The base has length 5. Their ratio gives a distance of 2.4.",
+    "pitfall": "For distance to a finite segment, the perpendicular foot may lie outside it. Then the nearest endpoint gives the answer.",
+    "question": "What is the distance from (5,2) to the vertical line x = 1?",
+    "answers": [
+      "4",
+      "2",
+      "√29"
+    ],
+    "reason": "The closest point is (1,2), four horizontal units away.",
+    "challenge": "Extend the code to a closed segment. Compute t = (u·v)/(u·u), clamp t to [0,1], and measure the distance from P to A + t × u.",
+    "input": "0 0 3 4 3 0",
+    "output": "2.400000",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    double ax, ay, bx, by, px, py;\n    cin >> ax >> ay >> bx >> by >> px >> py;\n    double ux = bx-ax, uy = by-ay;\n    double vx = px-ax, vy = py-ay;\n    double base = hypot(ux,uy);\n    if (base == 0) {\n        cout << \"Undefined line\";\n        return 0;\n    }\n    double distance = abs(ux*vy - uy*vx) / base;\n    cout << fixed << setprecision(6) << distance;\n}\n"
+  },
+  {
+    "key": "point-in-polygon",
+    "before": "29-3",
+    "sec": "29.2",
+    "page": 270,
+    "title": "Locating a point in a polygon",
+    "video": "RSXM9bgqxJM",
+    "videoTitle": "Inside code · Ray casting",
+    "tasks": [
+      "2192"
+    ],
+    "url": "https://wrfranklin.org/Research/Short_Notes/pnpoly.html",
+    "resource": "W. R. Franklin · Point inclusion in a polygon",
+    "why": "Classify a point as inside, outside or on the boundary of a simple polygon, including concave polygons.",
+    "steps": [
+      "Walk every edge, including the closing edge. If the point is collinear with an edge and between its endpoints, return BOUNDARY immediately.",
+      "Imagine a horizontal ray to the right. Consider only edges whose endpoints differ on the test y > query.y. This counts one end of a vertical interval but excludes the other, preventing double counts when a ray passes through a vertex.",
+      "For upward edges, a positive orientation puts the intersection to the right of the point. For downward edges the sign reverses. Toggle the inside flag at each such crossing. One query costs O(n)."
+    ],
+    "trace": "Inside a square with opposite corners (0,0) and (4,4), a ray from (1,2) crosses the right edge once. A ray from (−1,2) crosses both vertical edges, so it starts outside.",
+    "pitfall": "Horizontal edges never pass the height test. Handle boundary membership before skipping them.",
+    "question": "For a point away from the boundary, what do three genuine crossings of its ray mean?",
+    "answers": [
+      "Inside",
+      "Outside",
+      "On an edge"
+    ],
+    "reason": "Far to the right the ray lies outside. Each crossing flips the classification. Three flips place the starting point inside.",
+    "challenge": "Process several points against the same polygon, resetting the flag for every query. Include points at a vertex and on a horizontal edge.",
+    "input": "4\n0 0\n4 0\n4 4\n0 4\n1 2",
+    "output": "INSIDE",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nstruct Point { long long x, y; };\nlong long cross(Point a, Point b, Point p) {\n    return (b.x-a.x)*(p.y-a.y) - (b.y-a.y)*(p.x-a.x);\n}\nbool onSegment(Point a, Point b, Point p) {\n    return cross(a,b,p) == 0 &&\n           min(a.x,b.x) <= p.x && p.x <= max(a.x,b.x) &&\n           min(a.y,b.y) <= p.y && p.y <= max(a.y,b.y);\n}\n\nint main() {\n    int n;\n    cin >> n;\n    vector<Point> polygon(n);\n    for (auto& v : polygon) cin >> v.x >> v.y;\n    Point p;\n    cin >> p.x >> p.y;\n    bool inside = false;\n    for (int i = 0; i < n; ++i) {\n        Point a = polygon[i], b = polygon[(i+1)%n];\n        if (onSegment(a,b,p)) {\n            cout << \"BOUNDARY\";\n            return 0;\n        }\n        if ((a.y > p.y) == (b.y > p.y)) continue;\n        bool upward = b.y > a.y;\n        if ((cross(a,b,p) > 0) == upward)\n            inside = !inside;\n    }\n    cout << (inside ? \"INSIDE\" : \"OUTSIDE\");\n}\n"
+  },
+  {
+    "key": "pick",
+    "before": "29-4",
+    "sec": "29.3",
+    "page": 272,
+    "title": "Pick’s theorem",
+    "video": "jYemhHOvNd4",
+    "videoTitle": "Margin · Lattice points and polygon area",
+    "tasks": [
+      "2193"
+    ],
+    "url": "https://cp-algorithms.com/geometry/picks-theorem.html",
+    "resource": "CP-Algorithms · Pick’s theorem",
+    "why": "Count lattice points strictly inside a simple polygon with integer vertices, without scanning the surrounding grid.",
+    "steps": [
+      "Pick’s theorem relates area A, interior lattice count I and boundary lattice count B by A = I + B/2 − 1. Rearranging gives I = (2A − B + 2)/2.",
+      "For an edge with displacement (dx,dy), let g = gcd(|dx|,|dy|). Dividing both components by g gives the smallest integer step along the edge. There are g such steps, hence g + 1 lattice points including both ends.",
+      "Count the starting endpoint and intermediate points of each edge, omitting its last point to avoid duplicates. Add g per edge to B. Accumulate signed shoelace terms in the same loop, then take the absolute value of their sum for 2A."
+    ],
+    "trace": "For a 4 by 3 rectangle, 2A = 24 and the boundary count is 4 + 3 + 4 + 3 = 14. The interior count is (24 − 14 + 2)/2 = 6, exactly the 3 by 2 inner grid.",
+    "pitfall": "B counts every lattice point along an edge, including those between vertices. The formula here assumes a simple polygon with no holes.",
+    "question": "How many boundary points does the edge from (0,0) to (6,4) contribute when its last endpoint is omitted?",
+    "answers": [
+      "2",
+      "3",
+      "6"
+    ],
+    "reason": "The gcd is 2. Count (0,0) and (3,2). The following edge will count (6,4).",
+    "challenge": "Reverse the input vertex order and confirm that both counts stay fixed. Try a triangle of area 0.5 with no interior lattice points.",
+    "input": "4\n0 0\n4 0\n4 3\n0 3",
+    "output": "6 14",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n; // simple lattice polygon, small coordinates\n    vector<pair<long long,long long>> p(n);\n    for (auto& [x,y] : p) cin >> x >> y;\n    long long twiceArea = 0, boundary = 0;\n    for (int i = 0; i < n; ++i) {\n        auto [x,y] = p[i];\n        auto [u,v] = p[(i+1)%n];\n        twiceArea += x*v - y*u;\n        boundary += gcd(abs(u-x), abs(v-y));\n    }\n    long long inside = (abs(twiceArea)-boundary+2)/2;\n    cout << inside << \" \" << boundary;\n}\n"
+  }
+]
