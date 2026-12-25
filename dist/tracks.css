@@ -1,0 +1,27 @@
+.guide,.panel p,.panel small,.judge small,.syncbox .between,.locked{color:var(--soft)}
+.guide{font-size:.91rem;margin:14px 0 20px}
+.tracks{flex-shrink:0}.tracks button{white-space:nowrap}
+details.chapter summary{cursor:pointer;list-style:none}
+details.chapter[open] summary>svg{transform:rotate(180deg)}
+.locked{font-size:.91rem;gap:16px;border-top:1px solid var(--line);padding-block:10px}
+.locked small{margin-left:auto;font-size:.76rem}
+.locked svg{flex:none}.locked span{overflow-wrap:anywhere}
+.rows .lessonrow.locked:before{display:none}
+.syncbox .between{margin:12px 0;font-size:.89rem}.syncbox strong{color:var(--ink)}
+.jgrid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px;align-items:start;margin-top:23px}
+.panel{padding:clamp(16px,2.2vw,30px);min-width:0;overflow-wrap:anywhere}
+.panel p{margin:12px 0 21px;line-height:1.75;color:var(--ink)}
+.panel pre{background:#202032;color:#f4f2ff;font:14px/1.7 monospace;overflow:auto;padding:18px;border-radius:12px;margin:15px 0 22px;tab-size:4}
+.panel summary{cursor:pointer;color:var(--accent)}.panel h3{font-size:1.1rem}.panel>h3:not(:first-child){margin:25px 0 10px}
+.panel+.panel{margin-top:16px}.panel .secondary{margin:12px 0}
+.inline{display:flex;gap:8px;margin:9px 0;align-items:center}
+.inline input,#jn{background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:10px 12px;border-radius:9px;min-width:0;width:100%}
+.inline button{white-space:nowrap;flex:none}
+#jn{margin-top:15px;min-height:120px;resize:vertical}
+.judge{border-top:1px solid var(--line);padding-top:16px}.judge p{font-size:.85rem;color:var(--accent)}
+.snapshot{font-size:.86rem;margin:10px 0;line-height:1.75}
+#topicList{margin-top:20px}.directory>.courseHeading{justify-content:space-between}
+#feedback{color:var(--accent);font-weight:540}
+.reading a{overflow-wrap:anywhere}.reading svg{flex-shrink:0}
+@media(max-width:800px){.jgrid{grid-template-columns:minmax(0,1fr);gap:16px}.locked{padding-inline:16px}.panel pre{font-size:.8rem;padding:12px}.inline button{padding-inline:12px}}
+@media(max-width:660px){.tracks{order:0}.courseHeading #fold{order:2}.courseHeading .tracks{order:3}.jgrid .between{flex-wrap:wrap;gap:8px}}

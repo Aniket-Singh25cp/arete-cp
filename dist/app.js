@@ -18,6 +18,7 @@ const chapterOf=n=>Math.floor((n-1)/10)
 let state={complete:[],solved:[],saved:[],days:[],drafts:{},quiz:{},notes:{},dark:false,last:null}
 const storageKey='arete-study-v1'
 try{Object.assign(state,JSON.parse(localStorage.getItem(storageKey)))}catch{}
+state.track??=state.last||state.complete.length?'cp':'java'
 let tid
 function toast(s){clearTimeout(tid);$('#toast').textContent=s;$('#toast').classList.add('show');tid=setTimeout(()=>$('#toast').classList.remove('show'),2800)}
 function save(){try{localStorage.setItem(storageKey,JSON.stringify(state))}catch{toast('Browser storage is unavailable. Export a backup from your profile.')}}
@@ -28,13 +29,13 @@ function study(){if(!active())state.days.push(dateKey());save()}
 function shift(d,n){let a=new Date(d);a.setDate(d.getDate()+n);return a}
 function streak(){let n=0,d=new Date();if(!active())d=shift(d,-1);while(active(d)){n++;d=shift(d,-1)}return n}
 const completed=l=>state.complete.includes(l.uid), findLesson=uid=>lessons.find(l=>l.uid===uid)
-function current(){let route=routeList(),l=findLesson(state.last);return (l&&route.includes(l)&&!completed(l)?l:route.find(a=>!completed(a)))||route.at(-1)}
+function current(){return firstCP()}
 const bk=(key,caption='')=>button(state.saved.includes(key)?'Remove bookmark':'Bookmark '+caption,'save:'+key,ico('Bookmark',18),'plain bookmark '+(state.saved.includes(key)?'kept':''))
 let part=chapterOf(current().ch),expanded=new Set([current().ch]), page='',item, calMonth,editor,worker,busy=false,timer,job=0,filterChapter='',query='',statusFilter='',backTo='#roadmap'
 function header(){
  document.documentElement.classList.toggle('dark',state.dark)
  let nav=[['roadmap','Map','Roadmap'],['practice','CodeXml','Practice'],['resources','LibraryBig','Resources'],['saved','Bookmark','Saved']]
- $('#header').innerHTML=`<div class="wrap bar"><a href="#roadmap" class="brand"><img src="mark.svg" alt="" width="35" height="32">Arete CP</a><nav>${nav.map(([id,icon,name])=>`<a ${(page===id||page==='lesson'&&id==='roadmap'||page==='problem'&&id==='practice')?'aria-current="page"':''} href="#${id}">${ico(icon,18)}${name}</a>`).join('')}</nav><div class="actions">${button('Search lessons and problems (Ctrl K)','search',ico('Search',21))}${button(state.dark?'Light mode':'Dark mode','theme',ico(state.dark?'Sun':'Moon',20))}<span class="sep"></span>${button('Study profile and backup','profile','<span class="avatar"></span>','profile')}</div></div>`
+ $('#header').innerHTML=`<div class="wrap bar"><a href="#roadmap" class="brand"><img src="mark.svg" alt="" width="35" height="32">Arete CP</a><nav>${nav.map(([id,icon,name])=>`<a ${(page===id||['java','lesson'].includes(page)&&id==='roadmap'||page==='problem'&&id==='practice')?'aria-current="page"':''} href="#${id}">${ico(icon,18)}${name}</a>`).join('')}</nav><div class="actions">${button('Search lessons and problems (Ctrl K)','search',ico('Search',21))}${button(state.dark?'Light mode':'Dark mode','theme',ico(state.dark?'Sun':'Moon',20))}<span class="sep"></span>${button('Study profile and backup','profile','<span class="avatar"></span>','profile')}</div></div>`
 }
 const lessonUrl=l=>'#lesson/'+l.uid
 const number=n=>String(n).padStart(2,'0')
@@ -43,22 +44,23 @@ function week(){
  return Array.from('MTWTFSS',(letter,i)=>{let d=shift(monday,i),yes=active(d);return `<div class="day ${yes?'done':''} ${dateKey(d)===dateKey()?'today':''}" title="${d.toDateString()} · ${yes?'Studied':'No activity'}"><span>${letter}</span><div>${yes?ico('Check',16):''}</div></div>`}).join('')
 }
 function sidebar(){
- let n=streak(),pct=+(100*state.complete.length/lessons.length).toFixed(1)
+ let n=streak(),pct=+(100*(state.complete.length+javaData.filter(javaDone).length)/(lessons.length+javaData.length)).toFixed(1)
  return `<aside class="sidebar">
  <section class="card streak"><div class="between"><h3>Study streak</h3>${button('View study calendar','calendar',ico('CalendarDays',19))}</div>
  <div class="flame"><img src="fire.svg" width="34" alt=""><strong>${n}</strong> ${n===1?'day':'days'}</div>
  <div class="week">${week()}</div></section>
  <section class="card progress"><div class="between"><h3>Overall progress</h3><b>${pct}%</b></div>
  <div class="meter"><span style="width:${pct}%"></span></div>
- ${[['BookOpen','Lessons completed',state.complete.length,lessons.length],['Layers','DSA lessons',dsaLessons.filter(completed).length,dsaLessons.length],['CodeXml','Problems solved',state.solved.length,allTasks.length]].map(([i,s,a,b])=>`<div class="stat">${ico(i,18)}${s}<span><strong>${a}</strong> / ${b}</span></div>`).join('')}</section>
- ${link('https://cses.fi/book/book.pdf#page=14',`<div class="cover">${ico('BookOpen',24)}</div><div><strong>CP Handbook</strong><small>Antti Laaksonen · PDF</small></div>${ico('ExternalLink',17)}`,'card handbook')}</aside>`
+ ${[['BookOpen','CP lessons',state.complete.length,lessons.length],['Layers','Java DSA',javaData.filter(javaDone).length,javaData.length],['CodeXml','Problems solved',state.solved.length,allTasks.length]].map(([i,s,a,b])=>`<div class="stat">${ico(i,18)}${s}<span><strong>${a}</strong> / ${b}</span></div>`).join('')}</section>
+ ${syncSummary()}${link('https://cses.fi/book/book.pdf#page=14',`<div class="cover">${ico('BookOpen',24)}</div><div><strong>CP Handbook</strong><small>Antti Laaksonen · PDF</small></div>${ico('ExternalLink',17)}`,'card handbook')}</aside>`
 }
 function roadmap(){
+ if(state.track!=="cp")return javaRoad()
  let l=current()
  main.innerHTML=`<div class="wrap"><section class="hero"><div class="intro"><div class="eyebrow">${ico('BookOpen',17)} Chapter ${number(l.ch)} <span>/</span> Lesson ${number(l.num)}</div>
  <h1>${esc(l.title)}</h1><p>${l.id===0?'Learn the structure of a C++ program and print your first output.':esc(chapters[l.ch])+(l.page?' · Handbook page '+l.page:' · DSA foundations')}</p>
  <a href="${lessonUrl(l)}" class="primary start">${ico('Play',16,'fill')}${completed(l)?'Review lesson':l.uid===state.last?'Resume lesson':'Start lesson'}</a></div></section>
- <div class="dashboard"><div class="course"><div class="between courseHeading"><h2>Learning roadmap</h2>${modeControls()}<div id="fold"></div></div><div id="parts"></div><div id="chapters"></div></div>${sidebar()}</div></div>`
+ <div class="dashboard"><div class="course"><div class="between courseHeading"><h2>Learning roadmap</h2>${switcher()}<div id="fold"></div></div><p class="guide">Complete each CP lesson to unlock the next. Practice stays open for revision.</p><div id="parts"></div><div id="chapters"></div></div>${sidebar()}</div></div>`
  drawChapters()
 }
 function drawChapters(){
@@ -74,6 +76,7 @@ function drawChapters(){
  }).join('')
 }
 function lessonRow(l,compact=false){
+ if(!cpOpen(l))return lockRow(l.title)
  let done=completed(l),next=current()===l&&!done
  return `<div class="lessonrow ${compact?'solo':''} ${next?'next':''} ${done?'finished':''}"><a href="${lessonUrl(l)}"><span class="node">${done?ico('Check',14):next?ico('Play',11,'fill'):''}</span><span class="ltitle">${esc(l.title)}${!compact&&!dsaMode&&l.dsa&&l.supplement?'<span class="dsatag">DSA</span>':''}${compact?'<small>'+chapters[l.ch]+'</small>':''}</span><small class="duration">${ico('Clock',14)}${l.mins} min</small></a>${bk(l.uid,l.title)}</div>`
 }
@@ -182,22 +185,24 @@ function quiz(l){
  return `<h3>Quick check</h3><p>${fmt(l.question)}</p>${order.map((i,k)=>`<button class="answer ${a===i?i?'incorrect':'correct':''}" data-do="answer:${i}" aria-pressed="${a===i}"><b>${'ABC'[k]}</b><span>${fmt(l.answers[i])}</span></button>`).join('')}${a!=null?`<p class="reason" role="status"><strong>${a===0?'Correct.':'Try again.'}</strong> ${fmt(l.reason)}</p>`:''}`
 }
 function lesson(l){
+ if(!cpOpen(l))return blocked(false)
+ const java=javaData.find(j=>j.cp===l.uid)
  if(!trail.length){state.last=l.uid;save();part=chapterOf(l.ch);expanded=new Set([l.ch])}
  let route=dsaMode&&l.dsa?dsaLessons:lessons,idx=route.indexOf(l),next=route[idx+1],prev=route[idx-1]
  main.innerHTML=`<div class="wrap detail"><div class="crumb"><a href="#roadmap">${ico('ChevronLeft',17)}Roadmap</a><span>/</span> ${chapters[l.ch]}</div>
  <div class="between"><h1>${esc(l.title)}</h1>${bk(l.uid,l.title)}</div>
  <div class="meta">Chapter ${number(l.ch)} · Lesson ${number(l.num)} <span>·</span> ${l.mins} min read <span>·</span> ${studyMeta(l)}</div>
- ${returnLink()}<div class="workspace"><article><p class="lead">${fmt(l.why)}</p>${prerequisites(l)}
+ ${returnLink()}<div class="workspace"><article><p class="lead">${fmt(l.why)}</p>${prerequisites(l)}${java?'<a class="textlink" href="#java/'+java.cp+'">Java DSA · '+esc(java.title)+' →</a>':''}
  <h3>Step by step</h3><ol>${l.steps.map(s=>'<li>'+fmt(s)+'</li>').join('')}</ol>
  <div class="callout"><h4>${ico('ListChecks',18)}Worked example</h4><p>${fmt(l.trace)}</p></div>
  ${playground(l)}<div class="tip"><strong>Watch for this</strong><p>${fmt(l.pitfall)}</p></div>
  <section class="exercise"><h3>Try it yourself</h3><p>${fmt(l.challenge)}</p><button class="textlink" data-do="${exerciseFor(l)?'exercise':'focusCode'}">${ico('CodeXml',17)}${exerciseFor(l)?'Open exercise':'Edit example'}</button></section>
  <section id="quiz">${quiz(l)}</section>
  <h3>Practice problems</h3><div class="card list">${l.tasks.map(t=>taskRow(problems[t])).join('')}</div>
- <h3>Further study</h3>${reading(l)}
+ <h3>Further study</h3>${reading(l)}${extraCP(l)}
  <details class="notes"><summary>${ico('NotebookPen',18)}My notes ${ico('ChevronDown',16)}</summary><textarea aria-label="Lesson notes" placeholder="Write your approach or a mistake to revisit…">${esc(state.notes[l.uid])}</textarea><small>Saved in this browser</small></details>
  <div class="completebar">${button(completed(l)?'Undo completion':'Mark complete','complete',ico(completed(l)?'CircleCheck':'Check',17)+(completed(l)?'Completed':'Mark complete'),completed(l)?'secondary checked':'primary')}
- ${next?`<a class="secondary" href="${lessonUrl(next)}">${dsaMode&&l.dsa?'Next DSA lesson':'Next lesson'}</a>`:'<a class="secondary" href="#roadmap">Roadmap</a>'}</div>
+ ${next&&cpOpen(next)?`<a class="secondary" href="${lessonUrl(next)}">${dsaMode&&l.dsa?'Next DSA lesson':'Next lesson'}</a>`:'<a class="secondary" href="#roadmap">Roadmap</a>'}</div>
  ${prev?`<a href="${lessonUrl(prev)}" class="previous">Previous · ${esc(prev.title)}</a>`:''}
  </article><div class="sticky">${editorBox(l,l.uid)}</div></div></div>`
  $('.notes textarea').oninput=e=>{state.notes[l.uid]=e.target.value;save()}
@@ -225,7 +230,7 @@ function search(){
  const field=$('#q')
  field.focus()
  field.oninput=()=>{
- let s=field.value,results=lessons.filter(l=>matchLesson(l,s)).slice(0,7).map(l=>[lessonUrl(l),l.title,chapters[l.ch],'BookOpen']).concat(allTasks.filter(p=>matchProblem(p,s)).slice(0,6).map(p=>['#problem/'+p.key,p.name,p.site,'CodeXml']))
+ let s=field.value,results=javaData.filter(j=>matches(j.title,s)).slice(0,s?4:2).map(j=>['#java/'+j.cp,j.title,javaOpen(j)?'Java DSA':'Java DSA · Locked','BookOpen']).concat(lessons.filter(l=>matchLesson(l,s)).slice(0,7).map(l=>[lessonUrl(l),l.title,chapters[l.ch]+(cpOpen(l)?'':' · Locked'),'BookOpen'])).concat(allTasks.filter(p=>matchProblem(p,s)).slice(0,6).map(p=>['#problem/'+p.key,p.name,p.site,'CodeXml']))
  $('#hits').innerHTML=results.map(([url,t,sub,i])=>`<a href="${url}">${ico(i,18)}<span>${esc(t)}<small>${esc(sub)}</small></span></a>`).join('')||'<p>No results found.</p>'
  }
  field.onkeydown=e=>{if(e.key==='Enter')$('#hits a')?.click()}
@@ -240,7 +245,7 @@ function calendar(offset=0){
  showDialog('Study streak',`<p>${streak()} ${streak()===1?'day':'days'} in your current streak · ${state.days.length} study ${state.days.length===1?'day':'days'} in total</p><div class="between month">${button('Previous month','month:-1',ico('ChevronLeft'))}<strong>${calMonth.toLocaleDateString('en',{year:'numeric',month:'long'})}</strong>${button('Next month','month:1',ico('ChevronRight'))}</div><div class="week calendar">${Array.from('MTWTFSS',s=>'<span>'+s+'</span>').join('')}${'<span></span>'.repeat(start)}${days}</div><p class="subtle">Complete a lesson, answer a check correctly, run code successfully or mark a problem solved to count today. Your streak uses local calendar days.</p>`)
 }
 function profile(){
- showDialog('Study profile',`<p>Progress, code drafts, bookmarks and notes are stored in this browser. Save a backup before switching devices or clearing your browser.</p><div class="profilebuttons"><button class="primary" data-do="export">${ico('Download',17)}Export backup</button><button class="secondary" data-do="import">${ico('Upload',17)}Import backup</button></div><input type="file" accept="application/json" hidden id="file"><p class="subtle">Arete CP follows the July 2018 edition of the Competitive Programmer’s Handbook by Antti Laaksonen. Examples use C++17 and run locally with Clang WebAssembly. The first run downloads about 28 MB.</p>`)
+ showDialog('Study profile',`<button class="secondary" data-do="sync">Sync LeetCode and Codeforces</button><p>Progress, code drafts, bookmarks and notes are stored in this browser. Save a backup before switching devices or clearing your browser.</p><div class="profilebuttons"><button class="primary" data-do="export">${ico('Download',17)}Export backup</button><button class="secondary" data-do="import">${ico('Upload',17)}Import backup</button></div><input type="file" accept="application/json" hidden id="file"><p class="subtle">Arete CP follows the July 2018 edition of the Competitive Programmer’s Handbook by Antti Laaksonen. CP examples use C++17 and run locally with Clang WebAssembly. The first run downloads about 28 MB.</p>`)
  $('#file').onchange=async e=>{
  try{
  let v=JSON.parse(await e.target.files[0].text())
@@ -251,6 +256,8 @@ function profile(){
  for(let k of ['drafts','notes','quiz'])if(!t[k]||typeof t[k]!=='object')throw Error()
  if(!Object.values(t.notes).every(s=>typeof s==='string'))throw Error()
  if(!Object.values(t.drafts).every(x=>typeof x.input==='string'&&typeof x.code==='string'))throw Error()
+ if(t.java!==undefined&&(!Array.isArray(t.java)||!t.java.every(k=>javaData.some(j=>j.cp===k))))throw Error()
+ t.track??='cp'
  if(confirm('Replace the current study data with this backup?')){state=t;save();modal.close();part=chapterOf(current().ch);expanded=new Set([current().ch]);render();toast('Backup restored')}
  }catch{toast('Choose a valid Arete CP backup.');modal.close()}
  }
@@ -272,6 +279,8 @@ document.addEventListener('click',async e=>{
  if(!target)return
  let [act,key]=target.dataset.do.split(':')
  switch(act){
+ case 'sync':syncDialog();break
+ case 'track':state.track=key==='1'?'cp':'java';save();if(page==='resources')libraryView();else{part=chapterOf(current().ch);expanded=new Set([current().ch]);roadmap()}break
  case 'mode':showMode(key==='1');break
  case 'part':part=Number(key);expanded=new Set([chapterSet()[0]]);drawChapters();break
  case 'chapter':if(!expanded.delete(+key))expanded.add(+key);drawChapters();break
@@ -292,14 +301,19 @@ document.addEventListener('click',async e=>{
  case 'import':$('#file').click();break
  case 'answer':state.quiz[item.uid]=Number(key);if(key==='0')study();else save();$('#quiz').innerHTML=quiz(item);break
  case 'complete':{
+ if(completed(item)&&lessons.slice(item.id+1).some(completed)){toast('Undo later lessons first.');break}
  let on=toggle(state.complete,item.uid)
  if(on)study();else save()
+ const bar=target.parentElement
  target.className=on?'secondary checked':'primary';target.innerHTML=ico(on?'CircleCheck':'Check',17)+(on?'Completed':'Mark complete')
+ const following=lessons[item.id+1]
+ if(following){const a=bar.querySelector('a');a.href=on?lessonUrl(following):'#roadmap';a.textContent=on?'Next lesson':'Roadmap'}
  target.title=on?'Undo completion':'Mark complete';target.setAttribute('aria-label',target.title);toast(on?'Lesson completed':'Completion undone');break}
  case 'solved':case 'markProblem':{
  let on=toggle(state.solved,key||item.key)
  if(on)study();else save()
  if(page==='practice'||page==='saved')results()
+ else if(page==='java')target.textContent=on?'Solved ✓':'Mark solved'
  else if(act==='markProblem'){target.classList.toggle('checked',on);target.innerHTML=ico(on?'CircleCheck':'Circle',18)+(on?'Solved':'Mark solved')}
  else target.closest('.taskrow').outerHTML=taskRow(problems[key])
  target.title=on?'Mark unsolved':'Mark solved';target.setAttribute('aria-label',target.title)
@@ -324,13 +338,16 @@ function render(){
  if(modal.open)modal.close()
  if(name==='problem'&&page!=='problem')backTo=page==='lesson'?lessonUrl(item):page==='saved'?'#saved':'#practice'
  if(name!==page&&name!=='problem'&&!(page==='problem'&&backTo==='#'+name)){query=filterChapter=statusFilter=platform=''}
- item=name==='lesson'?findLesson(key):name==='problem'&&Object.hasOwn(problems,key)?problems[key]:null
+ item=name==='java'?javaData.find(j=>j.cp===key):name==='lesson'?findLesson(key):name==='problem'&&Object.hasOwn(problems,key)?problems[key]:null
  if(name!=='lesson')trail=[]
  if(name==='lesson'&&item&&!item.dsa&&!trail.length)dsaMode=false
  if(name==='lesson'&&item&&trail.includes(item.uid))trail=trail.slice(0,trail.indexOf(item.uid))
  page=item||['practice','resources','saved'].includes(name)?name:'roadmap'
+ if(page==='java'||page==='lesson'){state.track=page==='java'?'java':'cp';save()}
  header()
- if(page==='lesson')lesson(item)
+ if(page==='java')javaLesson(item)
+ else if(page==='resources')libraryView()
+ else if(page==='lesson')lesson(item)
  else if(page==='problem')problem(item)
  else if(page==='roadmap')roadmap()
  else directory()
