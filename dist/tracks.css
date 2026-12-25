@@ -25,3 +25,8 @@ details.chapter[open] summary>svg{transform:rotate(180deg)}
 .reading a{overflow-wrap:anywhere}.reading svg{flex-shrink:0}
 @media(max-width:800px){.jgrid{grid-template-columns:minmax(0,1fr);gap:16px}.locked{padding-inline:16px}.panel pre{font-size:.8rem;padding:12px}.inline button{padding-inline:12px}}
 @media(max-width:660px){.tracks{order:0}.courseHeading #fold{order:2}.courseHeading .tracks{order:3}.jgrid .between{flex-wrap:wrap;gap:8px}}
+.snapshot details{margin:10px 0}.snapshot summary,.prior{cursor:pointer;color:var(--accent);font-size:.86rem}
+.snapshot .between{padding:5px 0;border-bottom:1px solid var(--line)}
+.jgrid .completebar{display:flex;align-items:center;flex-wrap:wrap;margin-top:16px}
+#topicList .resource[open]{background:var(--paper)}
+.jgrid aside{min-width:0}

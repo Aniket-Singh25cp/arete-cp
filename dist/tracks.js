@@ -19,6 +19,7 @@ function extraCP(l){
  const [id,title]=choices[l.ch]||videos[l.ch]
  let primary=l.video||videos[l.ch][0]
  let list=primary!==id?[videoLink(id,title)]:[]
+ if(l.ch===3 && primary!=='GU7DpgHINWQ' && !['binary-search','3-4','bounds','3-5','peak'].includes(l.uid))list=[videoLink('HGk_ypEuS24','Striver · Sorting review')].filter(a=>!a[0].endsWith(primary))
  if(l.ch===1)list.push(videoLink('xAeiXy8-9Y8','Errichto · Starting competitive programming'))
  if(l.ch>1)list.push(['https://cp-algorithms.com/','CP Algorithms · Reference index'])
  return links(list)
@@ -36,7 +37,7 @@ function javaRow(j){
 function javaRoad(){
  let j=firstJava(),count=javaData.filter(javaDone).length
  main.innerHTML=`<div class="wrap"><section class="hero"><div class="intro"><div class="eyebrow">${ico('BookOpen',17)} Java DSA / Lesson ${number(j.i+1)}</div><h1>${esc(j.title)}</h1><p>${modulesJava[j.group]} · ${count} of ${javaData.length} complete</p><a class="primary start" href="#java/${j.cp}">${ico('Play',16,'fill')}${javaDone(j)?'Review':count?'Continue':'Start lesson'}</a></div></section>
- <div class="dashboard"><div class="course"><div class="between courseHeading"><h2>Learning roadmap</h2>${switcher()}</div><p class="guide">Adapted from Striver’s A2Z sequence. Complete each lesson to unlock the next.</p>
+ <div class="dashboard"><div class="course"><div class="between courseHeading"><h2>Learning roadmap</h2>${switcher()}</div><p class="guide">Based on Striver’s A2Z sequence. Complete each lesson to unlock the next.</p>
  ${modulesJava.map((name,i)=>{
  let group=javaData.filter(t=>t.group===i)
  return '<details class="chapter card" '+(i===j.group?'open':'')+'><summary class="chhead"><span class="chicon">'+(javaOpen(group[0])?number(i+1):lockIcon())+'</span><span class="chname"><strong>'+name+'</strong></span><span class="chcount">'+group.filter(javaDone).length+' / '+group.length+'</span>'+ico('ChevronDown',17)+'</summary><div class="rows">'+group.map(javaRow).join('')+'</div></details>'
@@ -50,27 +51,34 @@ function javaLesson(j){
  if(!javaOpen(j))return blocked(true)
  let l=lessonById.get(j.cp),p=problems[j.task],next=javaData[j.i+1],done=javaDone(j)
  main.innerHTML=`<div class="wrap detail"><div class="crumb"><a href="#roadmap">Java DSA</a> / ${modulesJava[j.group]}</div><h1>${esc(j.title)}</h1>
- <div class="jgrid"><section class="card panel"><small>Lesson ${j.i+1} of ${javaData.length}</small><p>${esc(j.why)}</p>
+ <div class="jgrid"><section class="card panel"><small>Lesson ${j.i+1} of ${javaData.length}</small>
+ ${j.i?'<div><a class="textlink prior" href="#java/'+javaData[j.i-1].cp+'">← '+esc(javaData[j.i-1].title)+'</a></div>':''}<p>${esc(j.why)}</p>
  <div class="between"><h3>Trace the program</h3><button class="textlink" id="copyJava">Copy Java</button></div><pre>${esc(j.code)}</pre>
  <form id="predict"><label for="prediction">What does the program print?</label><div class="inline"><input id="prediction" autocomplete="off" required><button class="secondary">Check</button></div><p role="status" id="feedback"></p></form>
  <details><summary>Reveal output</summary><code>${esc(j.answer)}</code></details>
  <h3>Try it yourself</h3><p>${esc(j.exercise)}</p>${link('https://www.programiz.com/java-programming/online-compiler/','Open Java compiler ↗','textlink')}
  <h3>Practice in Java</h3>${link(p.url,esc(p.name)+' · '+p.site+' ↗','textlink')}
  <div><button class="secondary" data-do="solved:${p.key}" id="jSolve">${state.solved.includes(p.key)?'Solved ✓':'Mark solved'}</button></div>
- <div class="completebar">${done?'Completed ✓':'<button class="primary" id="finishJ">Mark complete</button>'}${done&&next?'<a class="secondary" href="#java/'+next.cp+'">Next lesson</a>':''}</div></section>
+ <div class="completebar">${done?'Completed ✓':'<button class="primary" id="finishJ">Mark complete</button>'}${done&&next&&javaOpen(next)?'<a class="secondary" href="#java/'+next.cp+'">Next lesson</a>':''}</div></section>
  <aside><section class="card panel"><h3>Watch and read</h3>${javaReading(j)}</section><section class="card panel"><h3>Use it in C++</h3><p>${esc(l.title)}</p>${cpOpen(l)?'<a class="textlink" href="'+lessonUrl(l)+'">Open CP lesson →</a>':'<small>Unlock in CP · Lesson '+(l.id+1)+'</small>'}</section>
  <section class="card panel"><h3>My notes</h3><textarea id="jn" aria-label="Java notes" placeholder="Save a trace or an edge case…">${esc(state.notes['java-'+j.cp])}</textarea></section></aside></div></div>`
  $('#jn').oninput=e=>{state.notes['java-'+j.cp]=e.target.value;save()}
  $('#copyJava').onclick=async()=>{try{await navigator.clipboard.writeText(j.code);toast('Java copied')}catch{toast('Select the program to copy it.')}}
  $('#predict').onsubmit=e=>{e.preventDefault();let ok=$('#prediction').value.trim()===j.answer;$('#feedback').textContent=ok?'Correct. Try the variation below.':'Trace each change and try again.';if(ok)study()}
- if(!done)$('#finishJ').onclick=()=>{(state.java??=[]).push(j.cp);study();location.hash=next?'#java/'+next.cp:'#roadmap'}
+ if(!done)$('#finishJ').onclick=()=>{(state.java??=[]).push(j.cp);study();location.hash=javaData.every(javaDone)?'#roadmap':'#java/'+firstJava().cp}
 }
 function libraryView(){
  let java=state.track!=='cp',list=java?javaData:lessons,open=java?javaOpen:cpOpen
  main.innerHTML='<div class="wrap directory"><div class="between courseHeading"><h1>Resources</h1>'+switcher(true)+'</div><p>Choose a topic for its videos, reading and problems. Locked topics open as you progress.</p><label class="searchbox">'+ico('Search')+'<input id="topics" type="search" placeholder="Search this track…"></label><div id="topicList"></div></div>'
  let draw=()=>{let q=$('#topics').value.toLowerCase(),shown=list.filter(t=>java?(t.title+' '+modulesJava[t.group]).toLowerCase().includes(q):matchLesson(t,q)),cur=java?firstJava():firstCP()
- $('#topicList').innerHTML='<div class="card list">'+(shown.map(t=>!open(t)?lockRow(t.title):'<details name="resourceTopic" class="resource" '+(t===cur||q&&shown.length===1?'open':'')+'><summary>'+ico('BookOpen')+'<span>'+esc(t.title)+'<small>'+esc(java?modulesJava[t.group]:chapters[t.ch])+'</small></span>'+ico('ChevronDown')+'</summary>'+(java?javaReading(t):reading(t)+extraCP(t))+links((java?[t.task]:t.tasks).map(k=>[problems[k].url,problems[k].site+' · '+problems[k].name,'CodeXml']))+'<a class="textlink" href="'+(java?'#java/'+t.cp:lessonUrl(t))+'">Open lesson →</a></details>').join('')||'<p class="panel">No topics match.</p>')+'</div>'}
+ $('#topicList').innerHTML='<div class="card list">'+([...shown].sort((a,b)=>Number(b===cur)-Number(a===cur)).map(t=>!open(t)?lockRow(t.title):'<details name="resourceTopic" class="resource" '+(t===cur||q&&shown.length===1?'open':'')+'><summary>'+ico('BookOpen')+'<span>'+esc(t.title)+'<small>'+esc(java?modulesJava[t.group]:chapters[t.ch])+'</small></span>'+ico('ChevronDown')+'</summary>'+(java?javaReading(t):reading(t)+extraCP(t))+links((java?[t.task]:t.tasks).map(k=>[problems[k].url,problems[k].site+' · '+problems[k].name,'CodeXml']))+'<a class="textlink" href="'+(java?'#java/'+t.cp:lessonUrl(t))+'">Open lesson →</a></details>').join('')||'<p class="panel">No topics match.</p>')+'</div>'}
  $('#topics').oninput=draw;draw()
+}
+function judgeResult(x){
+ const history=Array.isArray(x.history)?x.history.slice(-7):[]
+ const rows=history.map(h=>'<div class="between"><span>'+esc(h.date)+'</span><b>'+Number(h.total)+' solved</b></div>').join('')
+ return '<strong>'+Number(x.total)+' solved'+(x.rating!=null?' · Rating '+Number(x.rating):'')+'</strong><br>'+Number(x.matches)+' matches in this sync · '+esc(new Date(x.time).toLocaleString())+
+ (rows?'<details><summary>Recent sync history</summary>'+rows+'</details>':'')
 }
 const services={cf:'Codeforces',lc:'LeetCode'}
 function syncSummary(){
@@ -83,13 +91,13 @@ function syncDialog(){
  let x=state.judges?.[id]
  return `<form class="judge" id="${id}"><label for="h${id}">${name}</label><div class="inline"><input id="h${id}" value="${esc(x?.handle)}" placeholder="Public username" maxlength="40" required><button class="primary">${x?'Refresh':'Sync'}</button></div>
  <small>${id==='cf'?'Distinct accepted problems in up to 5,000 recent submissions.':'Lifetime total. Only the latest 20 public accepts can match lessons.'}</small>
- ${x?'<div class="snapshot"><strong>'+Number(x.total)+' solved'+(x.rating!=null?' · Rating '+Number(x.rating):'')+'</strong><br>'+Number(x.matches)+' roadmap matches · '+esc(new Date(x.time).toLocaleString())+'<br><button type="button" class="textlink">Disconnect</button></div>':''}
+ ${x?'<div class="snapshot">'+judgeResult(x)+'<button type="button" class="textlink">Disconnect</button></div>':''}
  <p role="status"></p></form>`
  }).join('')+'<small>Disconnecting keeps problems already marked solved. Importing solves does not unlock lessons or change streaks.</small>')
  for(let id of Object.keys(services)){
   const form=$('#'+id),input=$('#h'+id),button=form.querySelector('.primary'),msg=form.querySelector('p')
   const remove=form.querySelector('.textlink')
-  if(remove)remove.onclick=()=>{delete state.judges[id];save();refreshSummary();syncDialog()}
+  if(remove)remove.onclick=()=>{if(button.disabled)return;delete state.judges[id];save();refreshSummary();syncDialog()}
   form.onsubmit=async e=>{
    e.preventDefault()
    let handle=input.value.trim()
@@ -101,10 +109,14 @@ function syncDialog(){
     if(!r.ok||!Array.isArray(x.keys)){msg.textContent=x.error||'Profile unavailable.';return}
     let matches=[...new Set(x.keys.filter(k=>Object.hasOwn(problems,k)&&problems[k].site===services[id]))]
     state.solved=[...new Set([...state.solved,...matches])]
-    state.judges??={};state.judges[id]={handle:x.handle,total:x.total,rating:x.rating,matches:matches.length,time:Date.now()}
+    state.judges??={}
+    let prior=state.judges[id],date=dateKey()
+    let history=prior?.handle===x.handle&&Array.isArray(prior.history)?prior.history.filter(h=>h.date!==date).slice(-29):[]
+    history.push({date,total:x.total})
+    state.judges[id]={history,handle:x.handle,total:x.total,rating:x.rating,matches:matches.length,time:Date.now()}
     save();refreshSummary()
     let box=form.querySelector('.snapshot')||document.createElement('div')
-    box.className='snapshot';box.innerHTML='<strong>'+Number(x.total)+' solved'+(x.rating!=null?' · Rating '+Number(x.rating):'')+'</strong><br>'+matches.length+' roadmap matches · Just synced'
+    box.className='snapshot';box.innerHTML=judgeResult(state.judges[id])
     msg.before(box);msg.textContent='Updated. Close to return to your studies.'
     button.textContent='Refresh'
     let disconnect=document.createElement('button');disconnect.type='button';disconnect.className='textlink';disconnect.textContent='Disconnect';disconnect.onclick=()=>{if(button.disabled)return;delete state.judges[id];save();refreshSummary();syncDialog()};box.append(document.createElement('br'),disconnect)

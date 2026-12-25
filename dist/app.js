@@ -187,7 +187,7 @@ function quiz(l){
 function lesson(l){
  if(!cpOpen(l))return blocked(false)
  const java=javaData.find(j=>j.cp===l.uid)
- if(!trail.length){state.last=l.uid;save();part=chapterOf(l.ch);expanded=new Set([l.ch])}
+ if(!trail.length){state.last=l.uid;save();part=chapterOf(current().ch);expanded=new Set([current().ch])}
  let route=dsaMode&&l.dsa?dsaLessons:lessons,idx=route.indexOf(l),next=route[idx+1],prev=route[idx-1]
  main.innerHTML=`<div class="wrap detail"><div class="crumb"><a href="#roadmap">${ico('ChevronLeft',17)}Roadmap</a><span>/</span> ${chapters[l.ch]}</div>
  <div class="between"><h1>${esc(l.title)}</h1>${bk(l.uid,l.title)}</div>
@@ -306,8 +306,9 @@ document.addEventListener('click',async e=>{
  if(on)study();else save()
  const bar=target.parentElement
  target.className=on?'secondary checked':'primary';target.innerHTML=ico(on?'CircleCheck':'Check',17)+(on?'Completed':'Mark complete')
+ part=chapterOf(current().ch);expanded=new Set([current().ch])
  const following=lessons[item.id+1]
- if(following){const a=bar.querySelector('a');a.href=on?lessonUrl(following):'#roadmap';a.textContent=on?'Next lesson':'Roadmap'}
+ if(following){const a=bar.querySelector('a');a.href=on?lessonUrl(firstCP()):'#roadmap';a.textContent=on?'Next lesson':'Roadmap'}
  target.title=on?'Undo completion':'Mark complete';target.setAttribute('aria-label',target.title);toast(on?'Lesson completed':'Completion undone');break}
  case 'solved':case 'markProblem':{
  let on=toggle(state.solved,key||item.key)
